@@ -1,0 +1,165 @@
+<ResourceDictionary mc:Ignorable="cs"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:cs="colorscheme_ignorable_uri"
+                    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+                    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+                    xmlns:dxei="http://schemas.devexpress.com/winfx/2008/xaml/editors/internal"
+                    xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys"
+                    xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal"
+                    xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Win11Light.v23.1;component/UICore/UIData.xaml"/>
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Win11Light.v23.1;component/Core/Core/Editors/Themes/Win11Light/UICustom.xaml"/>
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Win11Light.v23.1;component/Core/Core/Editors/Themes/Win11Light/UIPreset.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Flyout -->
+
+    <CornerRadius x:Key="{dxet:FlyoutControlThemeKey ResourceKey=CornerRadius}">5</CornerRadius>
+
+    <SolidColorBrush x:Key="{dxet:FlyoutControlThemeKey ResourceKey=BorderBrush}" Color="$FlyoutBorder"/>
+
+    <SolidColorBrush x:Key="{dxet:FlyoutControlThemeKey ResourceKey=Background}" Color="$FlyoutBackground"/>
+
+    <SolidColorBrush x:Key="{dxet:FlyoutControlThemeKey ResourceKey=Foreground}" Color="$Foreground.Primary"/>
+
+    <!-- Color Edit -->
+
+    <SolidColorBrush x:Key="{dxet:ColorChooserThemeKey ResourceKey=BorderBrush}" Color="$Border"/>
+
+    <SolidColorBrush x:Key="{dxet:ColorChooserThemeKey ResourceKey=BackgroundBrush}" Color="$Editor.Background"/>
+
+    <SolidColorBrush x:Key="{dxet:ColorEditThemeKey ResourceKey=Background}" Color="$FlyoutBackground"/>
+
+    <!-- Brushes -->
+
+    <Color x:Key="{dxet:SpinEditThemeKey ResourceKey=ArrowBrushColor}">$Foreground.Primary</Color>
+
+    <SolidColorBrush x:Key="{dxet:ButtonsThemeKey ResourceKey=Foreground}" Color="$Foreground.Secondary"/>
+
+    <!-- TrackBarEdit -->
+
+    <SolidColorBrush x:Key="{dxet:TrackBarEditThemeKey ResourceKey=Background}">$WindowBackground</SolidColorBrush>
+
+    <SolidColorBrush x:Key="{dxet:TrackBarEditThemeKey ResourceKey=Foreground}">$Border</SolidColorBrush>
+
+    <!-- DateEdit -->
+
+    <SolidColorBrush x:Key="{dxet:DateEditThemeKey ResourceKey=PopupContentBackground}" Color="Transparent"/>
+
+    <!-- DateNavigator -->
+
+    <SolidColorBrush x:Key="{dxet:DateNavigatorThemeKey ResourceKey=BackgroundBrush}" Color="Transparent"/>
+
+    <!-- BaseEdit -->
+
+    <SolidColorBrush x:Key="{dxet:BaseEditThemeKey ResourceKey=ReadOnlyBackground}" Color="Transparent"/>
+
+    <SolidColorBrush x:Key="{dxet:BaseEditThemeKey ResourceKey=ReadOnlyBorder}" Color="$Border"/>
+
+    <!-- TextEdit, Checkedit -->
+
+    <SolidColorBrush x:Key="{dxet:TextEditThemeKey ResourceKey=ReadOnlyBackground}" Color="Transparent"/>
+
+    <SolidColorBrush x:Key="{dxet:TextEditThemeKey ResourceKey=ReadOnlyBorder}" Color="$Border"/>
+
+    <!-- TextEdit -->
+
+    <SolidColorBrush x:Key="{dxet:TextEditThemeKey ResourceKey=CaretBrush}" Color="$Foreground.Primary"/>
+
+    <sys:Double x:Key="{dxet:TextEditThemeKey ResourceKey=SelectionOpacity}">0.4</sys:Double>
+
+    <SolidColorBrush x:Key="{dxet:TextEditThemeKey ResourceKey=SelectionBrush}" Color="$Accent"/>
+
+    <SolidColorBrush x:Key="{dxet:TextEditThemeKey ResourceKey=NullTextForeground}"
+                     Color="$Foreground.Primary"
+                     Opacity="0.62"/>
+
+    <LinearGradientBrush x:Key="{dxt:CommonThemeKey ResourceKey=EditorFocusedBorder}"
+                         EndPoint="0,1"
+                         StartPoint="0,0">
+        <GradientStop Color="Transparent"
+                      Offset="0"
+                      cs:id="GradientStop_0000"/>
+        <GradientStop Color="Transparent"
+                      Offset="0.8"
+                      cs:id="GradientStop_0001"/>
+        <GradientStop Color="$Accent"
+                      Offset="0.8"
+                      cs:id="GradientStop_0002"/>
+        <GradientStop Color="$Accent"
+                      Offset="1"
+                      cs:id="GradientStop_0003"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="{dxt:CommonThemeKey ResourceKey=EditorBottomBorder}"
+                         EndPoint="0,1"
+                         StartPoint="0,0">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop Color="Transparent"
+                          Offset="0"
+                          cs:id="GradientStop_0000"/>
+            <GradientStop Color="Transparent"
+                          Offset="0.70"
+                          cs:id="GradientStop_0003"/>
+            <GradientStop Color="#29000000"
+                          Offset="0.85"
+                          cs:id="GradientStop_0002"/>
+            <GradientStop Color="#29000000"
+                          Offset="1"
+                          cs:id="GradientStop_0001"/>
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="{dxt:CommonThemeKey ResourceKey=ButtonBottomBorder}"
+                         EndPoint="0,1"
+                         StartPoint="0,0">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop Color="Transparent"
+                          Offset="0"
+                          cs:id="GradientStop_0000"/>
+            <GradientStop Color="Transparent"
+                          Offset="0.70"
+                          cs:id="GradientStop_0003"/>
+            <GradientStop Color="#29000000"
+                          Offset="0.85"
+                          cs:id="GradientStop_0002"/>
+            <GradientStop Color="#29000000"
+                          Offset="1"
+                          cs:id="GradientStop_0001"/>
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+
+    <!-- Range -->
+
+    <SolidColorBrush x:Key="{dxet:CalendarClientThemeKey ResourceKey=CalendarClientForegroundBrush}" Color="$Editor.Background"/>
+
+    <!-- ProgressBar -->
+
+    <SolidColorBrush x:Key="ProgressBarEditTransparent" Color="Transparent"/>
+
+    <SolidColorBrush x:Key="{dxet:ProgressBarEditThemeKey ResourceKey=Foreground}" Color="$Foreground.Primary"/>
+
+    <SolidColorBrush x:Key="{dxet:ProgressBarEditThemeKey ResourceKey=AdditionalForeground}">$Editor.Background</SolidColorBrush>
+
+    <!-- ImageEdit -->
+
+    <SolidColorBrush x:Key="{dxet:ImageEditThemeKey ResourceKey=ImageBackgroundBrush}" Color="$Editor.Background"/>
+
+    <!-- BrushEdit -->
+
+    <SolidColorBrush x:Key="{dxet:PopupBrushEditThemeKey ResourceKey=ChipBorderBrush}" Color="$Custom.Red"/>
+
+    <!-- ComboBoxEdit -->
+
+    <SolidColorBrush x:Key="{dxt:BrushesThemeKey ResourceKey=EditorPopupListBoxBackground}" Color="$Editor.Background"/>
+
+    <!-- Filter Control -->
+
+    <SolidColorBrush x:Key="{dxet:FilterControlThemeKey ResourceKey=InplaceFilterEditorForeground}" Color="$Foreground.Primary"/>
+
+</ResourceDictionary>

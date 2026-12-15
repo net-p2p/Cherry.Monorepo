@@ -1,0 +1,302 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:cs="colorscheme_ignorable_uri" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+  <ResourceDictionary.MergedDictionaries>
+    <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Win11Light.v23.1;component/Core/Core/Themes/UICore.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  
+  <Style x:Key="SliderRepeatButtonStyle" TargetType="{x:Type RepeatButton}">
+    <Setter Property="Background" Value="Transparent" cs:id="Setter_0000" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="OverridesDefaultStyle" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type RepeatButton}">
+          <dx:DXBorder Background="{TemplateBinding Background}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;27;22" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  
+  <Style x:Key="VerticalSliderThumbStyle" TargetType="{x:Type Thumb}">
+    <Setter Property="OverridesDefaultStyle" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Thumb}">
+          <Grid x:Name="Root" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;40;22">
+            <dx:DXBorder x:Name="outter" Background="$Button.SimpleButtonBackground" BorderBrush="$Border" BorderThickness="1" CornerRadius="99" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Width="22" cs:id="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;41;26" />
+            <dx:DXBorder x:Name="Gradient" BorderThickness="1" CornerRadius="99" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Width="22" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;51;26">
+              <dx:DXBorder.BorderBrush cs:id="Border.BorderBrush_0000">
+                <LinearGradientBrush EndPoint="0,1" Opacity="0.85" StartPoint="0,0" cs:id="LinearGradientBrush_0000">
+                  <LinearGradientBrush.GradientStops>
+                    <GradientStop Color="$Border" Offset="0" cs:id="GradientStop_0000" />
+                    <GradientStop Color="$Border" Offset="0.6" cs:id="GradientStop_0001" />
+                    <GradientStop Color="#88777777" Offset="1" cs:id="GradientStop_0003" />
+                  </LinearGradientBrush.GradientStops>
+                </LinearGradientBrush>
+              </dx:DXBorder.BorderBrush>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="inner" CornerRadius="99" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" cs:id="Border_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;77;26">
+              <dx:DXBorder.Background>
+                <RadialGradientBrush cs:id="RadialGradientBrush_0000">
+                  <GradientStop x:Name="GradientStop1" Color="$Accent" Offset="0.8" cs:id="GradientStop_0004" />
+                  <GradientStop x:Name="GradientStop2" Color="Transparent" Offset="0.8" cs:id="GradientStop_0005" />
+                  <GradientStop x:Name="GradientStop3" Color="Transparent" Offset="1" cs:id="GradientStop_0002" />
+                </RadialGradientBrush>
+              </dx:DXBorder.Background>
+            </dx:DXBorder>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.09" From="0.8" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="1" />
+                    <DoubleAnimation Duration="0:0:0.09" From="0.8" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="1" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.09" From="1" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="0.8" />
+                    <DoubleAnimation Duration="0:0:0.09" From="1" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="0.8" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsDragging" Value="True">
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.19" From="1" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="0.7" />
+                    <DoubleAnimation Duration="0:0:0.19" From="1" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="0.7" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.19" From="0.7" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="0.8" />
+                    <DoubleAnimation Duration="0:0:0.19" From="0.7" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="0.8" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="dx:ThemeManager.IsTouchEnabled" Value="True">
+              <Setter Property="Margin" TargetName="Root" Value="-22" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="HorizontalSliderThumbStyle" TargetType="{x:Type Thumb}">
+    <Setter Property="OverridesDefaultStyle" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Thumb}">
+          <Grid x:Name="Root" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;187;22">
+            <dx:DXBorder x:Name="outter" Background="$Button.SimpleButtonBackground" BorderBrush="$Border" BorderThickness="1" CornerRadius="99" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Width="22" cs:id="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;188;26" />
+            <dx:DXBorder x:Name="Gradient" BorderThickness="1" CornerRadius="99" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Width="22" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;198;26">
+              <dx:DXBorder.BorderBrush cs:id="Border.BorderBrush_0000">
+                <LinearGradientBrush EndPoint="0,1" Opacity="0.85" StartPoint="0,0" cs:id="LinearGradientBrush_0000">
+                  <LinearGradientBrush.GradientStops>
+                    <GradientStop Color="$Border" Offset="0" cs:id="GradientStop_0000" />
+                    <GradientStop Color="$Border" Offset="0.6" cs:id="GradientStop_0001" />
+                    <GradientStop Color="#88777777" Offset="1" cs:id="GradientStop_0003" />
+                  </LinearGradientBrush.GradientStops>
+                </LinearGradientBrush>
+              </dx:DXBorder.BorderBrush>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="inner" CornerRadius="99" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" cs:id="Border_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;224;26">
+              <dx:DXBorder.Background>
+                <RadialGradientBrush cs:id="RadialGradientBrush_0000">
+                  <GradientStop x:Name="GradientStop1" Color="$Accent" Offset="0.8" cs:id="GradientStop_0004" />
+                  <GradientStop x:Name="GradientStop2" Color="Transparent" Offset="0.8" cs:id="GradientStop_0005" />
+                  <GradientStop x:Name="GradientStop3" Color="Transparent" Offset="1" cs:id="GradientStop_0002" />
+                </RadialGradientBrush>
+              </dx:DXBorder.Background>
+            </dx:DXBorder>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.09" From="0.8" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="1" />
+                    <DoubleAnimation Duration="0:0:0.09" From="0.8" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="1" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.09" From="1" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="0.8" />
+                    <DoubleAnimation Duration="0:0:0.09" From="1" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="0.8" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsDragging" Value="True">
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.19" From="1" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="0.7" />
+                    <DoubleAnimation Duration="0:0:0.19" From="1" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="0.7" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Duration="0:0:0.19" From="0.7" Storyboard.TargetName="GradientStop1" Storyboard.TargetProperty="Offset" To="0.8" />
+                    <DoubleAnimation Duration="0:0:0.19" From="0.7" Storyboard.TargetName="GradientStop2" Storyboard.TargetProperty="Offset" To="0.8" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="dx:ThemeManager.IsTouchEnabled" Value="True">
+              <Setter Property="Margin" TargetName="Root" Value="-22" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="HorizontalSliderUpThumbStyle" BasedOn="{StaticResource HorizontalSliderThumbStyle}" TargetType="{x:Type Thumb}" />
+  <Style x:Key="HorizontalSliderDownThumbStyle" BasedOn="{StaticResource HorizontalSliderThumbStyle}" TargetType="{x:Type Thumb}" />
+  <Style x:Key="VerticalSliderLeftThumbStyle" BasedOn="{StaticResource VerticalSliderThumbStyle}" TargetType="{x:Type Thumb}" />
+  <Style x:Key="VerticalSliderRightThumbStyle" BasedOn="{StaticResource VerticalSliderThumbStyle}" TargetType="{x:Type Thumb}" />
+  
+  <Style x:Key="FocusVisualBorder">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <dx:DXBorder BorderBrush="Black" BorderThickness="2" CornerRadius="6" Margin="-3" cs:id="Border_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;351;22" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{dxt:DefaultStyleThemeKey FullName=System.Windows.Controls.Slider}" TargetType="{x:Type Slider}">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualBorder}" />
+    <Setter Property="Foreground" Value="$Foreground.Primary" cs:id="Setter_0000" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Stylus.IsPressAndHoldEnabled" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Slider}">
+          <dx:DXBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Width="{TemplateBinding Width}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;371;22">
+            <Grid x:Name="Root" MinHeight="22" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;376;26">
+              <TickBar x:Name="TopTick" Fill="$Foreground.Primary" Height="4" Panel.ZIndex="1" Placement="Top" VerticalAlignment="Top" Visibility="Collapsed" cs:id="TickBar_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;377;30" />
+              <Grid Margin="1,0,1,0" VerticalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;385;30">
+                <dx:DXBorder x:Name="TrackBackground" Background="$Border" Height="2" VerticalAlignment="Center" cs:id="Border_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;386;34" />
+                <dx:DXBorder x:Name="FocusState" Background="$Accent" Visibility="Collapsed" cs:id="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;391;34" />
+                <Canvas dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;395;34">
+                  <Rectangle x:Name="PART_SelectionRange" Fill="$Foreground.Primary" Height="2" Opacity="0" cs:id="Rectangle_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;396;38" />
+                </Canvas>
+              </Grid>
+              <Track x:Name="PART_Track" Panel.ZIndex="2" VerticalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;403;30">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource SliderRepeatButtonStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;407;38" />
+                </Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource SliderRepeatButtonStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;410;38" />
+                </Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb x:Name="Thumb" Background="$Border" Height="{TemplateBinding Height}" Style="{StaticResource HorizontalSliderThumbStyle}" cs:id="Thumb_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;413;38" />
+                </Track.Thumb>
+              </Track>
+              <TickBar x:Name="BottomTick" Fill="$Foreground.Primary" Height="4" Panel.ZIndex="1" Placement="Bottom" VerticalAlignment="Bottom" Visibility="Collapsed" cs:id="TickBar_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;420;30" />
+            </Grid>
+          </dx:DXBorder>
+          <ControlTemplate.Triggers>
+            <Trigger Property="TickPlacement" Value="TopLeft">
+              <Setter Property="Style" TargetName="Thumb" Value="{StaticResource HorizontalSliderUpThumbStyle}" />
+              <Setter Property="Visibility" TargetName="TopTick" Value="Visible" />
+            </Trigger>
+            <Trigger Property="TickPlacement" Value="BottomRight">
+              <Setter Property="Visibility" TargetName="BottomTick" Value="Visible" />
+              <Setter Property="Style" TargetName="Thumb" Value="{StaticResource HorizontalSliderDownThumbStyle}" />
+            </Trigger>
+            <Trigger Property="TickPlacement" Value="Both">
+              <Setter Property="Visibility" TargetName="BottomTick" Value="Visible" />
+              <Setter Property="Visibility" TargetName="TopTick" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsSelectionRangeEnabled" Value="True">
+              <Setter Property="Opacity" TargetName="PART_SelectionRange" Value="1" />
+            </Trigger>
+            <Trigger Property="IsFocused" Value="True">
+              <Setter Property="Visibility" TargetName="FocusState" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" TargetName="Root" Value="0.35" />
+            </Trigger>
+            <Trigger Property="dx:ThemeManager.IsTouchEnabled" Value="True">
+              <Setter Property="MinHeight" TargetName="Root" Value="44" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Orientation" Value="Vertical">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Slider}">
+              <dx:DXBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Height="{TemplateBinding Height}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;484;30">
+                <Grid x:Name="Root" MinWidth="22" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;488;34">
+                  <TickBar x:Name="LeftTick" Fill="$Foreground.Primary" HorizontalAlignment="Left" Panel.ZIndex="1" Placement="Left" Visibility="Collapsed" Width="4" cs:id="TickBar_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;489;38" />
+                  <Grid HorizontalAlignment="Center" Margin="0,1,0,1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;497;38">
+                    <dx:DXBorder Name="TrackBackground" Background="$Border" Width="2" cs:id="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;498;42" />
+                    <dx:DXBorder x:Name="FocusState" Background="$Accent" Visibility="Collapsed" cs:id="Border_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;502;42" />
+                    <Canvas dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;506;42">
+                      <Rectangle x:Name="PART_SelectionRange" Fill="$Foreground.Primary" Opacity="0" Width="2" cs:id="Rectangle_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;507;46" />
+                    </Canvas>
+                  </Grid>
+                  <Track x:Name="PART_Track" Panel.ZIndex="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;514;38">
+                    <Track.DecreaseRepeatButton>
+                      <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource SliderRepeatButtonStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;516;46" />
+                    </Track.DecreaseRepeatButton>
+                    <Track.IncreaseRepeatButton>
+                      <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource SliderRepeatButtonStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;519;46" />
+                    </Track.IncreaseRepeatButton>
+                    <Track.Thumb>
+                      <Thumb x:Name="Thumb" Background="$Border" Style="{StaticResource VerticalSliderThumbStyle}" Width="{TemplateBinding Width}" cs:id="Thumb_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;522;46" />
+                    </Track.Thumb>
+                  </Track>
+                  <TickBar x:Name="RightTick" Fill="$Foreground.Primary" HorizontalAlignment="Right" Panel.ZIndex="1" Placement="Right" Visibility="Collapsed" Width="4" cs:id="TickBar_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Themes\Win11Light\StandardControls\Slider.xaml;529;38" />
+                </Grid>
+              </dx:DXBorder>
+              <ControlTemplate.Triggers>
+                <Trigger Property="TickPlacement" Value="TopLeft">
+                  <Setter Property="Visibility" TargetName="LeftTick" Value="Visible" />
+                  <Setter Property="Style" TargetName="Thumb" Value="{StaticResource VerticalSliderLeftThumbStyle}" />
+                </Trigger>
+                <Trigger Property="TickPlacement" Value="BottomRight">
+                  <Setter Property="Visibility" TargetName="RightTick" Value="Visible" />
+                  <Setter Property="Style" TargetName="Thumb" Value="{StaticResource VerticalSliderRightThumbStyle}" />
+                </Trigger>
+                <Trigger Property="TickPlacement" Value="Both">
+                  <Setter Property="Visibility" TargetName="LeftTick" Value="Visible" />
+                  <Setter Property="Visibility" TargetName="RightTick" Value="Visible" />
+                </Trigger>
+                <Trigger Property="IsSelectionRangeEnabled" Value="True">
+                  <Setter Property="Opacity" TargetName="PART_SelectionRange" Value="1" />
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                  <Setter Property="Visibility" TargetName="FocusState" Value="Visible" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" TargetName="Root" Value="0.35" />
+                </Trigger>
+                <Trigger Property="dx:ThemeManager.IsTouchEnabled" Value="True">
+                  <Setter Property="MinWidth" TargetName="Root" Value="44" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

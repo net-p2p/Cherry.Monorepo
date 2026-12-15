@@ -1,0 +1,41 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:cs="colorscheme_ignorable_uri" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxei="http://schemas.devexpress.com/winfx/2008/xaml/editors/internal" xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys" xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+
+    <ResourceDictionary.MergedDictionaries>
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.BarisWin11Light.v23.1;component/Core/Core/Editors/Themes/Generic/PagerControl.xaml" />
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.BarisWin11Light.v23.1;component/Core/Core/Editors/Themes/BarisWin11Light/UICore.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTemplate x:Key="{dxet:PagerControlThemeKey ResourceKey=NumericButtonTemplate}" TargetType="dxe:PagerControlNumericButton">
+        <Grid x:Name="Root" Background="#00FFFFFF" cs:id="Grid_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Editors\Themes\Win11Light\PagerControl\PagerControlNumericButton.xaml;20;10" x:Uid="@Background=Button.Background">
+            <dx:DXBorder Name="IsDefault" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="1" CornerRadius="4" cs:id="Border_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Editors\Themes\Win11Light\PagerControl\PagerControlNumericButton.xaml;23;14" x:Uid="@Background=Button.Background;BorderBrush=Button.Border" />
+            <Grid x:Name="Content" Margin="{TemplateBinding Padding}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Editors\Themes\Win11Light\PagerControl\PagerControlNumericButton.xaml;29;14">
+                <ContentPresenter x:Name="Content1" Content="{Binding Number, Converter={StaticResource pageIndexConverter}, RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" TextElement.Foreground="#FF646464" Visibility="{Binding Path=ShowEllipsis, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource boolToVisiblityConverterInverse}}" cs:id="ContentPresenter_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Editors\Themes\Win11Light\PagerControl\PagerControlNumericButton.xaml;30;18" x:Uid="@TextElement.Foreground=Foreground.Secondary" />
+                <ContentPresenter x:Name="Content2" Content="..." ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" TextElement.Foreground="#FF646464" Visibility="{Binding Path=ShowEllipsis, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource boolToVisibilityConverter}}" cs:id="ContentPresenter_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Core\Core\Editors\Themes\Win11Light\PagerControl\PagerControlNumericButton.xaml;37;18" x:Uid="@TextElement.Foreground=Foreground.Secondary" />
+            </Grid>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="TextElement.Foreground" TargetName="Content1" Value="#FF1A1A1A" cs:id="Setter_0004" x:Uid="@Value=Foreground.Primary" />
+                <Setter Property="TextElement.Foreground" TargetName="Content2" Value="#FF1A1A1A" cs:id="Setter_0005" x:Uid="@Value=Foreground.Primary" />
+                <Setter Property="Background" TargetName="IsDefault" Value="#FFE0E8FF" cs:id="Setter_0000" x:Uid="@Value=Button.HoverBackground" />
+                <Setter Property="BorderBrush" TargetName="IsDefault" Value="#0F000000" cs:id="Setter_0003" x:Uid="@Value=Button.HoverBorder" />
+            </Trigger>
+            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                <Setter Property="TextElement.Foreground" TargetName="Content1" Value="#FFFFFFFF" cs:id="Setter_0007" x:Uid="@Value=Foreground.Alt" />
+                <Setter Property="TextElement.Foreground" TargetName="Content2" Value="#FFFFFFFF" cs:id="Setter_0008" x:Uid="@Value=Foreground.Alt" />
+                <Setter Property="Background" TargetName="IsDefault" Value="#FF005FB8" cs:id="Setter_0001" x:Uid="@Value=Button.CheckedBackground" />
+                <Setter Property="BorderBrush" TargetName="IsDefault" Value="#FF0058AB" cs:id="Setter_0006" x:Uid="@Value=Button.CheckedBorder" />
+            </DataTrigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="TextElement.Foreground" TargetName="Content1" Value="#FF626262" cs:id="Setter_0010" x:Uid="@Value=Foreground.Muted" />
+                <Setter Property="TextElement.Foreground" TargetName="Content2" Value="#FF626262" cs:id="Setter_0011" x:Uid="@Value=Foreground.Muted" />
+                <Setter Property="Background" TargetName="IsDefault" Value="#08000000" cs:id="Setter_0002" x:Uid="@Value=Button.PressedBackground" />
+                <Setter Property="BorderBrush" TargetName="IsDefault" Value="#08000000" cs:id="Setter_0009" x:Uid="@Value=Button.PressedBorder" />
+            </Trigger>
+            <Trigger Property="dx:ThemeManager.IsTouchEnabled" Value="True">
+                <Setter Property="Margin" TargetName="Content" Value="19,14,19,14" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+</ResourceDictionary>

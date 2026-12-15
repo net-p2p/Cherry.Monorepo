@@ -1,0 +1,353 @@
+<ResourceDictionary mc:Ignorable="cs"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:cs="colorscheme_ignorable_uri"
+                    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+                    xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys"
+                    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+                    xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys"
+                    xmlns:dxp="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+                    xmlns:helpers="http://schemas.devexpress.com/winfx/2008/xaml/editors/internal"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <helpers:BrushToSvgPaletteConverter x:Key="BrushToSvgPaletteConverter"/>
+
+    <Style x:Key="CalendarButtonStyle" TargetType="{x:Type dxe:ImageButtonInfo}">
+        <Setter Property="Glyph" Value="{dx:SvgImageSource Uri={dx:EditorsResource Images/DateEdit/Date.svg}}"/>
+        <Setter Property="GlyphStyle">
+            <Setter.Value>
+                <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Core.DXImage}" TargetType="{x:Type dx:DXImage}">
+                    <Setter Property="dx:WpfSvgPalette.Palette" Value="{Binding Path=(TextElement.Foreground), Converter={StaticResource BrushToSvgPaletteConverter}, ConverterParameter=BlackColor, RelativeSource={RelativeSource Self}}"/>
+                    <Setter Property="Width" Value="16"/>
+                    <Setter Property="Height" Value="16"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="IsLeft" Value="True"/>
+        <Setter Property="Command" Value="{Binding Path=(dxe:PopupBaseEdit.PopupOwnerEdit).OpenPopupCommand, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+
+    <ControlTemplate x:Key="{dxet:DateRangeControlThemeKey ResourceKey=EditTemplate}" TargetType="{x:Type dxe:EditorControl}">
+        <Grid Background="{Binding Path=(dxe:DateRangeControl.DateRangeControl).Background, RelativeSource={RelativeSource Self}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="PART_StartColumn" Width="*"/>
+                <ColumnDefinition x:Name="PART_EndColumn" Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="PART_StartBorder"
+                    Background="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorBackground}}"
+                    BorderBrush="{Binding Path=(dxe:DateRangeControl.DateRangeControl).BorderBrush, RelativeSource={RelativeSource Self}}"
+                    BorderThickness="{Binding Path=(dxe:DateRangeControl.DateRangeControl).BorderThickness, RelativeSource={RelativeSource Self}}"
+                    CornerRadius="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=StartEditorBorderCornerRadius}}"
+                    Grid.Column="0">
+                <Grid>
+                    <Border x:Name="PART_StartDecoratedLayer"
+                            BorderBrush="Transparent"
+                            BorderThickness="{Binding ElementName=PART_StartBorder, Path=BorderThickness}"
+                            CornerRadius="{Binding ElementName=PART_StartBorder, Path=CornerRadius}"
+                            Height="10"
+                            Margin="-1"
+                            VerticalAlignment="Bottom"
+                            cs:id="Border_0000"/>
+                    <dxp:DateRangeButtonEdit x:Name="PART_StartEdit"
+                                             EditValue="{Binding Path=(dxe:DateRangeControl.DateRangeControl).Start, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource Self}}"
+                                             NullText="{Binding Path=(dxe:DateRangeControl.DateRangeControl).StartNullText, RelativeSource={RelativeSource Self}}"
+                                             Style="{Binding Path=(dxe:DateRangeControl.DateRangeControl).StartEditStyle, RelativeSource={RelativeSource Self}}"
+                                             TabIndex="0"
+                                             ValidationErrorTemplate="{Binding Path=(dxe:DateRangeControl.DateRangeControl).StartValidationErrorTemplate, RelativeSource={RelativeSource Self}}">
+                        <dxp:ButtonEdit.Buttons>
+                            <dxp:ImageButtonInfo x:Name="PART_EditStartButton" Style="{StaticResource CalendarButtonStyle}"/>
+                            <dxp:ButtonInfo x:Name="PART_StartClearButton"
+                                            Command="{Binding Path=(dxe:DateRangeControl.DateRangeControl).ClearCommand, RelativeSource={RelativeSource Self}}"
+                                            GlyphKind="Cancel"/>
+                        </dxp:ButtonEdit.Buttons>
+                    </dxp:DateRangeButtonEdit>
+                </Grid>
+            </Border>
+            <Border x:Name="PART_EndBorder"
+                    Background="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorBackground}}"
+                    BorderBrush="{Binding Path=(dxe:DateRangeControl.DateRangeControl).BorderBrush, RelativeSource={RelativeSource Self}}"
+                    BorderThickness="{Binding Path=(dxe:DateRangeControl.DateRangeControl).BorderThickness, RelativeSource={RelativeSource Self}}"
+                    CornerRadius="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EndEditorBorderCornerRadius}}"
+                    Grid.Column="1"
+                    Margin="-1,0,0,0">
+                <Grid>
+                    <Border x:Name="PART_EndDecoratedLayer"
+                            BorderBrush="Transparent"
+                            BorderThickness="{Binding ElementName=PART_EndBorder, Path=BorderThickness}"
+                            CornerRadius="{Binding ElementName=PART_EndBorder, Path=CornerRadius}"
+                            Height="10"
+                            Margin="-1"
+                            VerticalAlignment="Bottom"
+                            cs:id="Border_0001"/>
+                    <dxp:DateRangeButtonEdit x:Name="PART_EndEdit"
+                                             EditValue="{Binding Path=(dxe:DateRangeControl.DateRangeControl).End, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource Self}}"
+                                             NullText="{Binding Path=(dxe:DateRangeControl.DateRangeControl).EndNullText, RelativeSource={RelativeSource Self}}"
+                                             Style="{Binding Path=(dxe:DateRangeControl.DateRangeControl).EndEditStyle, RelativeSource={RelativeSource Self}}"
+                                             TabIndex="1"
+                                             ValidationErrorTemplate="{Binding Path=(dxe:DateRangeControl.DateRangeControl).EndValidationErrorTemplate, RelativeSource={RelativeSource Self}}">
+                        <dxp:ButtonEdit.Buttons>
+                            <dxp:ImageButtonInfo x:Name="PART_EditEndButton" Style="{StaticResource CalendarButtonStyle}"/>
+                            <dxp:ButtonInfo x:Name="PART_EndClearButton"
+                                            Command="{Binding Path=(dxe:DateRangeControl.DateRangeControl).ClearEndCommand, RelativeSource={RelativeSource Self}}"
+                                            GlyphKind="Cancel"/>
+                        </dxp:ButtonEdit.Buttons>
+                    </dxp:DateRangeButtonEdit>
+                </Grid>
+            </Border>
+            <dx:SimpleButton x:Name="PART_PopupButton"
+                             Command="{Binding Path=(dxe:PopupBaseEdit.PopupOwnerEdit).OpenPopupCommand, RelativeSource={RelativeSource Self}}"
+                             CornerRadius="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CalendarButtonCornerRadius}}"
+                             Grid.Column="2"
+                             IsTabStop="False"
+                             Margin="-1,0,0,0"
+                             Padding="5,1">
+                <Image Height="16"
+                       Source="{dx:SvgImageSource Uri={dx:EditorsResource Images/DateEdit/Date.svg}}"
+                       Width="16"/>
+            </dx:SimpleButton>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).ShowClearButtons, RelativeSource={RelativeSource Self}}" Value="False">
+                <Setter Property="Visibility"
+                        TargetName="PART_StartClearButton"
+                        Value="Collapsed"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_EndClearButton"
+                        Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).IsTextReadOnly, RelativeSource={RelativeSource Self}}" Value="True">
+                <Setter Property="Visibility"
+                        TargetName="PART_PopupButton"
+                        Value="Visible"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_EditStartButton"
+                        Value="Collapsed"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_EditEndButton"
+                        Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).IsTextReadOnly, RelativeSource={RelativeSource Self}}" Value="False">
+                <Setter Property="Visibility"
+                        TargetName="PART_PopupButton"
+                        Value="Collapsed"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_EditStartButton"
+                        Value="Visible"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_EditEndButton"
+                        Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).BorderBrush, RelativeSource={RelativeSource Self}}" Value="{x:Null}">
+                <Setter Property="BorderBrush"
+                        TargetName="PART_StartBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorBorderBrush}}"/>
+                <Setter Property="BorderBrush"
+                        TargetName="PART_StartDecoratedLayer"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorDecoratedBorderBrush}}"/>
+                <Setter Property="BorderBrush"
+                        TargetName="PART_EndBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorBorderBrush}}"/>
+                <Setter Property="BorderBrush"
+                        TargetName="PART_EndDecoratedLayer"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorDecoratedBorderBrush}}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).BorderThickness, RelativeSource={RelativeSource Self}}" Value="0">
+                <Setter Property="BorderThickness"
+                        TargetName="PART_StartBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorBorderThickness}}"/>
+                <Setter Property="BorderThickness"
+                        TargetName="PART_EndBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditorBorderThickness}}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).State, RelativeSource={RelativeSource Self}}" Value="StartEditing">
+                <Setter Property="BorderBrush"
+                        TargetName="PART_StartBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CurrentEditorBorderBrush}}"/>
+                <Setter Property="Background"
+                        TargetName="PART_StartDecoratedLayer"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CurrentEditorDecoratedBorderBrush}}"/>
+                <Setter Property="BorderThickness"
+                        TargetName="PART_StartBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CurrentEditorBorderThickness}}"/>
+                <Setter Property="BorderThickness"
+                        TargetName="PART_StartDecoratedLayer"
+                        Value="0"/>
+                <Setter Property="Panel.ZIndex"
+                        TargetName="PART_StartBorder"
+                        Value="999"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).State, RelativeSource={RelativeSource Self}}" Value="EndEditing">
+                <Setter Property="BorderBrush"
+                        TargetName="PART_EndBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CurrentEditorBorderBrush}}"/>
+                <Setter Property="Background"
+                        TargetName="PART_EndDecoratedLayer"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CurrentEditorDecoratedBorderBrush}}"/>
+                <Setter Property="BorderThickness"
+                        TargetName="PART_EndBorder"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=CurrentEditorBorderThickness}}"/>
+                <Setter Property="BorderThickness"
+                        TargetName="PART_EndDecoratedLayer"
+                        Value="0"/>
+                <Setter Property="Panel.ZIndex"
+                        TargetName="PART_EndBorder"
+                        Value="999"/>
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{dxet:DateRangeControlThemeKey ResourceKey=PopupContentTemplate}" TargetType="{x:Type dxp:PopupContentControl}">
+        <dxp:RangeDateNavigator x:Name="PART_DateNavigator"
+                                MaxValue="{Binding Path=(dxe:DateRangeControl.DateRangeControl).MaxValue, RelativeSource={RelativeSource Self}}"
+                                MinValue="{Binding Path=(dxe:DateRangeControl.DateRangeControl).MinValue, RelativeSource={RelativeSource Self}}"
+                                SelectionMode="Range"
+                                Style="{Binding Path=(dxe:DateRangeControl.DateRangeControl).DateNavigatorStyle, RelativeSource={RelativeSource Self}}"/>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DateRangeControlPopupContentContainerTemplate" TargetType="{x:Type dxp:PopupContentContainer}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="RowTopFooter" Height="Auto"/>
+                <RowDefinition x:Name="RowTopContent" Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition x:Name="RowBottomFooter" Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <dxp:ListBoxEdit x:Name="PART_PredefinedRangesItemsControl"
+                             AllowItemHighlighting="True"
+                             Background="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=PredefinedRangesPanelBackground}}"
+                             Grid.Column="0"
+                             Grid.Row="1"
+                             Grid.RowSpan="3"
+                             HorizontalContentAlignment="Center"
+                             ItemsSource="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PredefinedRanges, RelativeSource={RelativeSource Self}}"
+                             ItemTemplate="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PredefinedRangeTemplate, RelativeSource={RelativeSource Self}}"
+                             Margin="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=PredefinedRangesPanelMargin}}"
+                             ShowBorder="False"/>
+            <ContentControl x:Name="PART_Top"
+                            Grid.Column="1"
+                            Grid.Row="1"
+                            Style="{DynamicResource {dxet:PopupBaseEditThemeKey ResourceKey=PopupTopAreaStyle}}"/>
+            <ContentPresenter x:Name="Content"
+                              Grid.Column="1"
+                              Grid.Row="2"/>
+            <ContentControl x:Name="PART_Footer"
+                            Grid.Column="1"
+                            Grid.Row="3"
+                            Style="{DynamicResource {dxet:PopupBaseEditThemeKey ResourceKey=PopupBottomAreaStyle}}"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="DropOpposite" Value="True">
+                <Setter Property="Grid.Row"
+                        TargetName="PART_Footer"
+                        Value="0"/>
+            </Trigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PredefinedRangeTemplate, RelativeSource={RelativeSource Self}}" Value="{x:Null}">
+                <Setter Property="ItemTemplate" TargetName="PART_PredefinedRangesItemsControl">
+                    <Setter.Value>
+                        <DataTemplate DataType="{x:Type dxe:PredefinedDateRange}">
+                            <TextBlock MaxWidth="400"
+                                       Padding="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=PredefinedRangesItemPadding}}"
+                                       Text="{Binding Name}"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).ShowPredefinedRanges, RelativeSource={RelativeSource Self}}" Value="False">
+                <Setter Property="Visibility"
+                        TargetName="PART_PredefinedRangesItemsControl"
+                        Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PredefinedRanges.Count, RelativeSource={RelativeSource Self}}" Value="0">
+                <Setter Property="Visibility"
+                        TargetName="PART_PredefinedRangesItemsControl"
+                        Value="Collapsed"/>
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{dxet:DateRangeControlThemeKey ResourceKey=PopupBottomAreaTemplate}" TargetType="{x:Type ContentControl}">
+        <ControlTemplate.Resources>
+            <dx:EditorStringIdConverter x:Key="EditorStringIdConverter"/>
+        </ControlTemplate.Resources>
+        <dx:UniformStackPanel ChildSpacing="0"
+                              HorizontalAlignment="Center"
+                              Margin="15,0,15,0"
+                              Orientation="Horizontal"
+                              Width="Auto">
+            <dx:SimpleButton x:Name="PART_OkButton"
+                             Command="{Binding Path=(dxe:BaseEdit.OwnerEdit).ClosePopupCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                             CommandParameter="{x:Static dxe:PopupCloseMode.Normal}"
+                             Content="{Binding IsTabStop, RelativeSource={RelativeSource Self}, ConverterParameter=OK, Converter={StaticResource EditorStringIdConverter}}"
+                             dx:FocusHelper2.Focusable="False"
+                             HorizontalAlignment="Stretch"
+                             IsDefault="True"
+                             Margin="3,6,3,6"
+                             Padding="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=FooterButtonsPadding}}"
+                             VerticalAlignment="Center"/>
+            <dx:SimpleButton x:Name="PART_CancelButton"
+                             Command="{Binding Path=(dxe:BaseEdit.OwnerEdit).ClosePopupCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                             CommandParameter="{x:Static dxe:PopupCloseMode.Cancel}"
+                             Content="{Binding IsTabStop, RelativeSource={RelativeSource Self}, ConverterParameter=Cancel, Converter={StaticResource EditorStringIdConverter}}"
+                             dx:FocusHelper2.Focusable="False"
+                             HorizontalAlignment="Stretch"
+                             IsCancel="True"
+                             Margin="3,6,3,6"
+                             Padding="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=FooterButtonsPadding}}"
+                             VerticalAlignment="Center"/>
+        </dx:UniformStackPanel>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PopupFooterButtons, RelativeSource={RelativeSource Self}}" Value="None">
+                <Setter Property="Visibility"
+                        TargetName="PART_CancelButton"
+                        Value="Collapsed"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_OkButton"
+                        Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PopupFooterButtons, RelativeSource={RelativeSource Self}}" Value="OkCancel">
+                <Setter Property="Visibility"
+                        TargetName="PART_CancelButton"
+                        Value="Visible"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_OkButton"
+                        Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=(dxe:DateRangeControl.DateRangeControl).PopupFooterButtons, RelativeSource={RelativeSource Self}}" Value="Close">
+                <Setter Property="Visibility"
+                        TargetName="PART_CancelButton"
+                        Value="Visible"/>
+                <Setter Property="Visibility"
+                        TargetName="PART_OkButton"
+                        Value="Collapsed"/>
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{dxet:DateRangeControlThemeKey ResourceKey=Template}" TargetType="{x:Type dxe:DateRangeControl}">
+        <dxp:PopupBaseEdit x:Name="PART_Root"
+                           EditTemplate="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=EditTemplate}}"
+                           FocusPopupOnOpen="True"
+                           IsTabStop="False"
+                           PopupBottomAreaTemplate="{TemplateBinding PopupBottomAreaTemplate}"
+                           PopupContentContainerTemplate="{StaticResource DateRangeControlPopupContentContainerTemplate}"
+                           PopupContentTemplate="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=PopupContentTemplate}}"
+                           PopupFooterButtons="{TemplateBinding PopupFooterButtons}"
+                           PopupTopAreaTemplate="{TemplateBinding PopupTopAreaTemplate}"
+                           ShowBorder="False"
+                           ShowEditorButtons="False"/>
+        <ControlTemplate.Triggers>
+            <Trigger Property="PopupBottomAreaTemplate" Value="{x:Null}">
+                <Setter Property="PopupBottomAreaTemplate"
+                        TargetName="PART_Root"
+                        Value="{DynamicResource {dxet:DateRangeControlThemeKey ResourceKey=PopupBottomAreaTemplate}}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+</ResourceDictionary>

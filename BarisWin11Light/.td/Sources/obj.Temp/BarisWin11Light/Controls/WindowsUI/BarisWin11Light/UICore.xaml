@@ -1,0 +1,241 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:cs="colorscheme_ignorable_uri" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm" xmlns:dxnav="http://schemas.devexpress.com/winfx/2008/xaml/navigation" xmlns:dxnavi="clr-namespace:DevExpress.Xpf.Navigation.Internal;assembly=DevExpress.Xpf.Controls.v23.1" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxwui="http://schemas.devexpress.com/winfx/2008/xaml/windowsui" xmlns:dxwuii="http://schemas.devexpress.com/winfx/2008/xaml/windowsui/internal" xmlns:dxwuit="http://schemas.devexpress.com/winfx/2008/xaml/windowsui/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+
+    <ResourceDictionary.MergedDictionaries>
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.BarisWin11Light.v23.1;component/UICore/UIData.xaml" />
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.BarisWin11Light.v23.1;component/Controls/WindowsUI/BarisWin11Light/UICustom.xaml" />
+        <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.BarisWin11Light.v23.1;component/Controls/WindowsUI/BarisWin11Light/UIPreset.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    
+
+    <SolidColorBrush x:Key="{dxwuit:AppBarElementsThemeKey ResourceKey=Background}" Color="#FFFFFFFF" x:Uid="@Color=Control.Background" />
+
+    <Color x:Key="{dxwuit:AppBarElementsThemeKey ResourceKey=AppBarButtonForegroundColor}" x:Uid="@Content_Property=Foreground.Primary">#FF1A1A1A</Color>
+
+    <dxwuii:DoubleToThicknessConverter x:Key="doubleToThicknessConverter" />
+
+    <SolidColorBrush x:Key="{dxwuit:AppBarElementsThemeKey ResourceKey=AppBarButtonForeground}" Color="{DynamicResource {dxwuit:AppBarElementsThemeKey ResourceKey=AppBarButtonForegroundColor}}" />
+
+    <SolidColorBrush x:Key="{dxwuit:AppBarElementsThemeKey ResourceKey=AppBarTileButtonBackground}" Color="#FF276FF5" x:Uid="@Color=Button.SimpleButtonBackground" />
+
+    
+
+    <Color x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=NormalForeColor}" x:Uid="@Content_Property=Foreground.Primary">#FF1A1A1A</Color>
+
+    <SolidColorBrush x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=NormalBorderBrush}" Color="#FF276FF5" x:Uid="@Color=Button.SimpleButtonBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=NormalBackBrush}" Color="#FF276FF5" x:Uid="@Color=Button.SimpleButtonBackground" />
+
+    <Color x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=HoverForeColor}" x:Uid="@Content_Property=Foreground.Primary">#FF1A1A1A</Color>
+
+    <SolidColorBrush x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=HoverBorderBrush}" Color="#FFE0E8FF" x:Uid="@Color=ListItem.HoverBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=HoverBackBrush}" Color="#FFE0E8FF" x:Uid="@Color=ListItem.HoverBackground" />
+
+    <Color x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=PressedForeColor}" x:Uid="@Content_Property=Foreground.Primary">#FF1A1A1A</Color>
+
+    <SolidColorBrush x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=PressedBorderBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:CommandButtonElementsThemeKey ResourceKey=PressedBackBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=Background}" Color="#FFFFFFFF" x:Uid="@Color=Editor.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=Foreground}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=MenuFlyoutSeparatorForeground}" Color="#FFD0D0D0" x:Uid="@Color=Delimiter" />
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=PressedBackground}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=PressedForeground}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=SelectedBackground}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:MenuFlyoutElementsThemeKey ResourceKey=SelectedForeground}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    
+
+    <SolidColorBrush x:Key="{dxwuit:MessageBoxElementsThemeKey ResourceKey=WindowBackground}" Color="#FFFFFFFF" x:Uid="@Color=WindowBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:MessageBoxElementsThemeKey ResourceKey=Background}" Color="#FFD0D0D0" Opacity="0.62" x:Uid="@Color=Border" />
+
+    <SolidColorBrush x:Key="{dxwuit:MessageBoxElementsThemeKey ResourceKey=Foreground}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:MessageBoxElementsThemeKey ResourceKey=TitleForeground}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    
+
+    <SolidColorBrush x:Key="{dxwuit:PageViewElementsThemeKey ResourceKey=Background}" Color="Transparent" />
+
+    
+
+    <Color x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileNavButtonForegroundColor}" x:Uid="@Content_Property=Foreground.Alt">#FFFFFFFF</Color>
+
+    <Color x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileSelectorItemForegroundColor}" x:Uid="@Content_Property=Foreground.Alt">#FFFFFFFF</Color>
+
+    <SolidColorBrush x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileNavPaneBackground}" Color="#FF005FBA" x:Uid="@Color=Accent" />
+
+    <SolidColorBrush x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileNavPaneFlyoutBackground}" Color="#FFFFFFFF" x:Uid="@Color=Editor.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileNavButtonForeground}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileSelectorItemBackground}" Color="#FF005FBA" x:Uid="@Color=Accent" />
+
+    <SolidColorBrush x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileSelectorItemForeground}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:TileNavPaneElementsThemeKey ResourceKey=TileSelectorItemSelection}" Color="#FF005FBA" x:Uid="@Color=Accent" />
+
+    
+
+    <Color x:Key="{dxwuit:NavigationBarElementsThemeKey ResourceKey=ItemHoverForegroundColor}">Transparent</Color>
+
+    <Color x:Key="{dxwuit:NavigationBarElementsThemeKey ResourceKey=ItemSelectedForegroundColor}">Transparent</Color>
+
+    <SolidColorBrush x:Key="{dxwuit:NavigationBarElementsThemeKey ResourceKey=Background}" Color="Transparent" />
+
+    
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=HeaderForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=HorizontalHeaderBackgroundBrush}" Color="#FF005FBA" x:Uid="@Color=Backstage.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=BackgroundBrush}" Color="Transparent" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=PaneBackgroundBrush}" Color="#FF005FBA" x:Uid="@Color=Backstage.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=BottomBarBackgroundBrush}" Color="#FF005FBA" x:Uid="@Color=Backstage.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=BottomBarSeparatorBrush}" Color="#26FFFFFF" x:Uid="@Color=Backstage.Separator" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSeparatorBrush}" Color="#26FFFFFF" x:Uid="@Color=Backstage.Separator" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=SubMenuPaneBackgroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Control.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=SubMenuPaneForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonInlineBackgroundBrush}" Color="Transparent" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonInlineForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonInlineHoverBackgroundBrush}" Color="#FF1A6FC0" x:Uid="@Color=Backstage.ItemHoverBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonInlineHoverForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonInlinePressedBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonInlinePressedForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonFlyoutBackgroundBrush}" Color="Transparent" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonFlyoutForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonFlyoutHoverBackgroundBrush}" Color="#FF1A6FC0" x:Uid="@Color=Backstage.ItemHoverBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonFlyoutHoverForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonFlyoutPressedBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ToggleStateButtonFlyoutPressedForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemBackgroundBrush}" Color="Transparent" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemRightForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemHoverBackgroundBrush}" Color="#FF1A6FC0" x:Uid="@Color=Backstage.ItemHoverBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemHoverForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemHoverRightForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemPressedBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemPressedForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemPressedRightForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedRightForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedHoverBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedHoverForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedHoverRightForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedPressedBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedPressedForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectedPressedRightForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemIndeterminateBackgroundBrush}" Color="#FF005FBA" x:Uid="@Color=Backstage.Background" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemIndeterminateForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemIndeterminateHoverBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemIndeterminateHoverForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemIndeterminatePressedBackgroundBrush}" Color="#FF004F99" x:Uid="@Color=Backstage.ItemSelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemIndeterminatePressedForegroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemBackgroundBrush}" Color="Transparent" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemRightForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemHoverBackgroundBrush}" Color="#FFE0E8FF" x:Uid="@Color=ListItem.HoverBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemHoverForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemHoverRightForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemPressedBackgroundBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemPressedForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemPressedRightForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedBackgroundBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedRightForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedHoverBackgroundBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedHoverForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedHoverRightForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedPressedBackgroundBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedPressedForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectedPressedRightForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutBackButtonBackgroundBrush}" Color="Transparent" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutBackButtonForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutBackButtonHoverBackgroundBrush}" Color="#FFE0E8FF" x:Uid="@Color=ListItem.HoverBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutBackButtonHoverForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutBackButtonPressedBackgroundBrush}" Color="#0A000000" x:Uid="@Color=ListItem.SelectionBackground" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutBackButtonPressedForegroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=ItemSelectionIndicatorBackgroundBrush}" Color="#FFFFFFFF" x:Uid="@Color=Foreground.Alt" />
+
+    <SolidColorBrush x:Key="{dxwuit:HamburgerMenuBrushesThemeKey ResourceKey=FlyoutItemSelectionIndicatorBackgroundBrush}" Color="#FF1A1A1A" x:Uid="@Color=Foreground.Primary" />
+
+</ResourceDictionary>

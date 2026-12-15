@@ -1,0 +1,135 @@
+<ResourceDictionary mc:Ignorable="cs"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:cs="colorscheme_ignorable_uri"
+                    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+                    xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys"
+                    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+                    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+                    xmlns:dxgn="http://schemas.devexpress.com/winfx/2008/xaml/gantt"
+                    xmlns:dxgnt="http://schemas.devexpress.com/winfx/2008/xaml/gantt/themekeys"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="StartDateEditSettings" TargetType="dxe:DateEditSettings"/>
+
+    <Style x:Key="BaselineStartDateEditSettings" TargetType="dxe:DateEditSettings"/>
+
+    <Style x:Key="FinishDateEditSettings" TargetType="dxe:DateEditSettings"/>
+
+    <Style x:Key="BaselineFinishDateEditSettings" TargetType="dxe:DateEditSettings"/>
+
+    <Style x:Key="DurationEditSettings" TargetType="dxe:TextEditSettings">
+        <Setter Property="MaskType" Value="TimeSpan"/>
+        <Setter Property="Mask" Value="[dD ][hH ][mM ][sS ][fffN ]"/>
+        <Setter Property="dxe:TimeSpanMaskOptions.AllowNegativeValue" Value="False"/>
+        <Setter Property="dxe:TimeSpanMaskOptions.InputMode" Value="NotRestricted"/>
+        <Setter Property="dxe:TimeSpanMaskOptions.DefaultPart" Value="Days"/>
+        <Setter Property="NullValue" Value="{x:Static sys:TimeSpan.Zero}"/>
+        <Setter Property="AllowNullInput" Value="True"/>
+        <Setter Property="MaskUseAsDisplayFormat" Value="True"/>
+    </Style>
+
+    <Style x:Key="BaselineDurationEditSettings"
+           BasedOn="{StaticResource DurationEditSettings}"
+           TargetType="dxe:TextEditSettings"/>
+
+    <Style x:Key="ProgressEditSettings" TargetType="dxe:SpinEditSettings">
+        <Setter Property="MinValue" Value="0"/>
+        <Setter Property="MaxValue" Value="1"/>
+        <Setter Property="Increment" Value="0.05"/>
+        <Setter Property="AllowDefaultButton" Value="False"/>
+        <Setter Property="Mask" Value="p0"/>
+        <Setter Property="MaskUseAsDisplayFormat" Value="True"/>
+    </Style>
+
+    <Style x:Key="NameEditSettings" TargetType="dxe:TextEditSettings"/>
+
+    <Style x:Key="ResourceLinksEditSettings" TargetType="dxg:LookUpEditSettings">
+        <Setter Property="ItemsSource" Value="{Binding Path=(dxgn:GanttControl.ActiveView).EditableResourceLinks, RelativeSource={RelativeSource Self}}"/>
+        <Setter Property="DisplayMember" Value="Name"/>
+        <Setter Property="IsPopupAutoWidth" Value="False"/>
+        <Setter Property="AddNewButtonPlacement" Value="None"/>
+        <Setter Property="AutoPopulateColumns" Value="False"/>
+        <Setter Property="AllowRejectUnknownValues" Value="True"/>
+        <Setter Property="StyleSettings">
+            <Setter.Value>
+                <dxgn:ResourceEditStyleSettings AllowEditTokens="False"
+                                                FilterOutSelectedTokens="False"
+                                                NewTokenPosition="None"
+                                                SelectionMode="Multiple"/>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="PopupContentTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <dxg:GridControl x:Name="PART_GridControl"
+                                     ItemsSource="{Binding RowData.Source.EditableResourceLinks}"
+                                     SelectionMode="MultipleRow">
+                        <dxg:GridColumn AllowEditing="False"
+                                        FieldName="Name"
+                                        Header="{dxgn:GanttStringId ResourceNameColumnHeader}"
+                                        Width="Auto"/>
+                        <dxg:GridColumn AllowEditing="True"
+                                        FieldName="AllocationPercentage"
+                                        Header="{dxgn:GanttStringId AllocationPercentageColumnHeader}"
+                                        Width="Auto">
+                            <dxg:GridColumn.EditSettings>
+                                <dxe:SpinEditSettings Increment="0.05"
+                                                      Mask="p0"
+                                                      MaskUseAsDisplayFormat="True"
+                                                      MinValue="0"/>
+                            </dxg:GridColumn.EditSettings>
+                        </dxg:GridColumn>
+                        <dxg:GridControl.View>
+                            <dxg:TableView AllowEditing="True"
+                                           FocusedCellBorderTemplate="{x:Null}"
+                                           NavigationStyle="Cell"
+                                           ShowCheckBoxSelectorColumn="True"
+                                           ShowIndicator="False">
+                                <dxg:TableView.Style>
+                                    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=http://schemas.devexpress.com/winfx/2008/xaml/grid.TableView}" TargetType="{x:Type dxg:TableView}">
+                                        <Setter Property="CheckBoxSelectorColumnWidth" Value="30"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="dx:ThemeManager.IsTouchlineTheme" Value="True">
+                                                <Setter Property="CheckBoxSelectorColumnWidth" Value="60"/>
+                                            </Trigger>
+                                            <Trigger Property="dx:ThemeManager.IsTouchEnabled" Value="True">
+                                                <Setter Property="CheckBoxSelectorColumnWidth" Value="60"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </dxg:TableView.Style>
+                            </dxg:TableView>
+                        </dxg:GridControl.View>
+                        <dxg:GridControl.Resources>
+                            <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=http://schemas.devexpress.com/winfx/2008/xaml/grid.GridColumn}" TargetType="{x:Type dxg:GridColumn}">
+                                <Style.Triggers>
+                                    <Trigger Property="FieldName" Value="{x:Static dxg:TableView.CheckBoxSelectorColumnName}">
+                                        <Setter Property="CellStyle">
+                                            <Setter.Value>
+                                                <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=http://schemas.devexpress.com/winfx/2008/xaml/grid.LightweightCellEditor}" TargetType="{x:Type dxg:LightweightCellEditor}">
+                                                    <Setter Property="BorderBrush"
+                                                            Value="Transparent"
+                                                            cs:id="Setter_0000"/>
+                                                </Style>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </dxg:GridControl.Resources>
+                    </dxg:GridControl>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Path=(dxgn:GanttControl.ActiveView).EditFormShowMode, RelativeSource={RelativeSource Self}}" Value="None">
+                            <Setter Property="ItemsSource"
+                                    TargetName="PART_GridControl"
+                                    Value="{Binding RowData.EditableResourceLinks}"/>
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

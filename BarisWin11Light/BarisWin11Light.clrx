@@ -1,0 +1,43 @@
+{
+  "Theme": "BarisWin11Light",
+  "BaseTheme": "Win11Light",
+  "Guid": "{3cc56f8d-acec-4f86-959d-58ee003f6820}",
+  "Palette": [
+    {
+      "Color": "#FFE0E8FF",
+      "ColorName": "Button.HoverBackground"
+    },
+    {
+      "Color": "#FF276FF5",
+      "ColorName": "Button.SimpleButtonBackground"
+    },
+    {
+      "Color": "#FFFFFFFF",
+      "ColorName": "Control.Background"
+    },
+    {
+      "Color": "#FFE8EBF0",
+      "ColorName": "Editor.DisableBackground"
+    },
+    {
+      "Color": "#FFE8EBF0",
+      "ColorName": "Editor.DisableBorder"
+    },
+    {
+      "Color": "#FFFFFFFF",
+      "ColorName": "FlyoutBackground"
+    },
+    {
+      "Color": "#FFE0E8FF",
+      "ColorName": "ListItem.HoverBackground"
+    },
+    {
+      "Color": "#FF276FF5",
+      "ColorName": "PanelBackground"
+    },
+    {
+      "Color": "#FFFFFFFF",
+      "ColorName": "WindowBackground"
+    }
+  ]
+}
