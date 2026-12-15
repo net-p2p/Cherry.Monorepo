@@ -1,0 +1,13 @@
+{
+  "ApiVersion": "2.0",
+  "Settings": {
+    "ProjectPath": "D:\\DevExpress 23.1\\Components\\Sources\\XPF\\DevExpress.Xpf.Themes\\Win11Light\\DevExpress.Xpf.Themes.Win11Light.csproj",
+    "ProjectType": "{F82AFC60-88FC-4846-9EB4-67C5EC382EB7}",
+    "ThemeVersion": "23.1.3.0",
+    "ColorSchemePath": "BarisWin11Light.clrx",
+    "ThemeName": "BarisWin11Light",
+    "DefaultThemeName": "BarisWin11Light",
+    "BuilderVersion": "1.0",
+    "Projects": []
+  }
+}

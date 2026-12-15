@@ -1,0 +1,283 @@
+﻿<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:cs="colorscheme_ignorable_uri" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxeh="http://schemas.devexpress.com/winfx/2008/xaml/editors/internal" xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys" xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Win11Light.v23.1;component/Core/Core/Editors/Themes/Win11Light/Brushes.xaml" />
+    <dxt:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Win11Light.v23.1;component/Core/Core/Themes/UICore.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <!-- General -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=UpGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M10,6z M0,0z M9.5,5.25C9.5,5.35156 9.46289,5.43945 9.38867,5.51367 9.31445,5.58789 9.22656,5.625 9.125,5.625 9.02344,5.625 8.93555,5.58789 8.86133,5.51367L5,1.6582 1.13867,5.51367C1.06445,5.58789 0.976562,5.625 0.875,5.625 0.773437,5.625 0.685547,5.58789 0.611328,5.51367 0.537109,5.43945 0.5,5.35156 0.5,5.25 0.5,5.14844 0.537109,5.06055 0.611328,4.98633L4.73633,0.861328C4.81055,0.787109 4.89844,0.75 5,0.75 5.10156,0.75 5.18945,0.787109 5.26367,0.861328L9.38867,4.98633C9.46289,5.06055,9.5,5.14844,9.5,5.25z" Fill="#FF626262" Height="5" Stretch="Fill" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=DownGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M9,6z M0,0z M0,1.125C0,1.02344 0.0371094,0.935547 0.111328,0.861328 0.185547,0.787109 0.273438,0.75 0.375,0.75 0.476562,0.75 0.564453,0.787109 0.638672,0.861328L4.5,4.7168 8.36133,0.861328C8.43555,0.787109 8.52344,0.75 8.625,0.75 8.72656,0.75 8.81445,0.787109 8.88867,0.861328 8.96289,0.935547 9,1.02344 9,1.125 9,1.22656 8.96289,1.31445 8.88867,1.38867L4.76367,5.51367C4.68945,5.58789 4.60156,5.625 4.5,5.625 4.39844,5.625 4.31055,5.58789 4.23633,5.51367L0.111328,1.38867C0.0371094,1.31445,0,1.22656,0,1.125z" Fill="#FF626262" Height="5" Stretch="Fill" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=LeftGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M5,10z M0,0z M4.5625,0.6875C4.66406,0.6875 4.75195,0.724609 4.82617,0.798828 4.90039,0.873047 4.9375,0.960938 4.9375,1.0625 4.9375,1.16406 4.90039,1.25195 4.82617,1.32617L0.970703,5.1875 4.82617,9.04883C4.90039,9.12305 4.9375,9.21094 4.9375,9.3125 4.9375,9.41406 4.90039,9.50195 4.82617,9.57617 4.75195,9.65039 4.66406,9.6875 4.5625,9.6875 4.46094,9.6875 4.37305,9.65039 4.29883,9.57617L0.173828,5.45117C0.0996094,5.37695 0.0625,5.28906 0.0625,5.1875 0.0625,5.08594 0.0996094,4.99805 0.173828,4.92383L4.29883,0.798828C4.37305,0.724609,4.46094,0.6875,4.5625,0.6875z" Fill="#FF646464" Height="9" Stretch="Fill" Width="5" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=RightGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M5,10z M0,0z M0.4375,9.6875C0.335938,9.6875 0.248047,9.65039 0.173828,9.57617 0.0996097,9.50195 0.0625004,9.41406 0.0625004,9.3125 0.0625004,9.21094 0.0996097,9.12305 0.173828,9.04883L4.0293,5.1875 0.173828,1.32617C0.0996094,1.25195 0.0625,1.16406 0.0625,1.0625 0.0625,0.960938 0.0996094,0.873047 0.173828,0.798828 0.248047,0.724609 0.335937,0.6875 0.4375,0.6875 0.539062,0.6875 0.626953,0.724609 0.701172,0.798828L4.82617,4.92383C4.90039,4.99805 4.9375,5.08594 4.9375,5.1875 4.9375,5.28906 4.90039,5.37695 4.82617,5.45117L0.701172,9.57617C0.626953,9.65039,0.539063,9.6875,0.4375,9.6875z" Fill="#FF646464" Height="9" Stretch="Fill" Width="5" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <!-- Spin -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=SpinUpGlyph}">
+    <dxi:RenderBorder Name="Root" Margin="4,2,4,2" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M9,5z M0,0z M9,4.5C9,4.60156 8.96289,4.68945 8.88867,4.76367 8.81445,4.83789 8.72656,4.875 8.625,4.875 8.52344,4.875 8.43555,4.83789 8.36133,4.76367L4.5,0.9082 0.63867,4.76367C0.56445,4.83789 0.476562,4.875 0.375,4.875 0.273437,4.875 0.185547,4.83789 0.111328,4.76367 0.037109,4.68945 0,4.60156 0,4.5 0,4.39844 0.037109,4.31055 0.111328,4.23633L4.23633,0.111328C4.31055,0.037109 4.39844,0 4.5,0 4.60156,0 4.68945,0.037109 4.76367,0.111328L8.88867,4.23633C8.96289,4.31055,9,4.39844,9,4.5z" Fill="#FF626262" Height="5" HorizontalAlignment="Center" Stretch="Uniform" VerticalAlignment="Center" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderBinding TargetName="Path" TargetProperty="Fill" ValueSource="DataContext" />
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=SpinDownGlyph}">
+    <dxi:RenderBorder Name="Root" Margin="4,2,4,3" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M9,5z M0,0z M0,0.375C0,0.273438 0.0371094,0.185547 0.111328,0.111328 0.185547,0.0371094 0.273438,0 0.375,0 0.476562,0 0.564453,0.0371094 0.638672,0.111328L4.5,3.9668 8.36133,0.111328C8.43555,0.0371094 8.52344,0 8.625,0 8.72656,0 8.81445,0.0371094 8.88867,0.111328 8.96289,0.185547 9,0.273438 9,0.375 9,0.476562 8.96289,0.564453 8.88867,0.638672L4.76367,4.76367C4.68945,4.83789 4.60156,4.875 4.5,4.875 4.39844,4.875 4.31055,4.83789 4.23633,4.76367L0.111328,0.638672C0.0371094,0.564453,0,0.476562,0,0.375z" Fill="#FF626262" Height="5" HorizontalAlignment="Center" Stretch="Uniform" VerticalAlignment="Center" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderBinding TargetName="Path" TargetProperty="Fill" ValueSource="DataContext" />
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=SpinLeftGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,4 4,0 4,8 0,4 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="4" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderBinding TargetName="Path" TargetProperty="Fill" ValueSource="DataContext" />
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=SpinRightGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,0 0,8 4,4 0,0 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="4" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderBinding TargetName="Path" TargetProperty="Fill" ValueSource="DataContext" />
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <!-- DropDown -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=DropDownGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M9,6z M0,0z M0,1.125C0,1.02344 0.0371094,0.935547 0.111328,0.861328 0.185547,0.787109 0.273438,0.75 0.375,0.75 0.476562,0.75 0.564453,0.787109 0.638672,0.861328L4.5,4.7168 8.36133,0.861328C8.43555,0.787109 8.52344,0.75 8.625,0.75 8.72656,0.75 8.81445,0.787109 8.88867,0.861328 8.96289,0.935547 9,1.02344 9,1.125 9,1.22656 8.96289,1.31445 8.88867,1.38867L4.76367,5.51367C4.68945,5.58789 4.60156,5.625 4.5,5.625 4.39844,5.625 4.31055,5.58789 4.23633,5.51367L0.111328,1.38867C0.0371094,1.31445,0,1.22656,0,1.125z" Fill="{StaticResource {dxt:DropDownButtonThemeKey ResourceKey=ArrowForeground}}" Height="5" Stretch="Fill" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderStateGroup Name="MouseStates">
+        <dxi:RenderStateTrigger Name="Normal" />
+        <dxi:RenderStateTrigger Name="MouseOver">
+          <dxi:RenderSetter Property="Fill" TargetName="Path" Value="{StaticResource {dxt:DropDownButtonThemeKey ResourceKey=ArrowMouseOverForeground}}" />
+        </dxi:RenderStateTrigger>
+        <dxi:RenderStateTrigger Name="Pressed">
+          <dxi:RenderSetter Property="Fill" TargetName="Path" Value="{StaticResource {dxt:DropDownButtonThemeKey ResourceKey=ArrowPressedForeground}}" />
+        </dxi:RenderStateTrigger>
+      </dxi:RenderStateGroup>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <!-- Editor -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=ApplyGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,7L 3,10L 10,3L 9,2L 3,8L 1,6L 0,7 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="10" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=CancelGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,1 1,0 4,3 7,0 8,1 5,4 8,7 7,8 4,5 1,8 0,7 3,4 0,1 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=RegularGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,3L 2,3L 2,5L 0,5L 0,3 Z M 4,3L 6,3L 6,5L 4,5L 4,3 Z M 8,3L 10,3L 10,5L 8,5L 8,3 Z " Fill="#FF1A1A1A" Height="2" Stretch="Fill" Width="10" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=SearchGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 4,1.90735e-006C 6.20914,1.90735e-006 8,1.79086 8,4C 8,4.84917 7.73539,5.63653 7.28414,6.28414L 10,9L 9,10L 6.28414,7.28414C 5.63653,7.7354 4.84917,8 4,8C 1.79086,8 0,6.20914 0,4C 0,1.79086 1.79086,1.90735e-006 4,1.90735e-006 Z M 4,1C 2.34315,1 1,2.34315 1,4C 1,5.65686 2.34315,7 4,7C 5.65685,7 7,5.65686 7,4C 7,2.34315 5.65685,1 4,1 Z " Fill="#FF1A1A1A" Height="10" Stretch="Fill" Width="10" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <!-- Operation -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=PlusGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,3 3,3 3,0 5,0 5,3 8,3 8,5 5,5 5,8 3,8 3,5 0,5 0,3 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=MinusGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,3 8,3 8,5 0,5 Z " Fill="#FF1A1A1A" Height="2" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=RefreshGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 5,1C 6.35997,1 7.56143,1.6787 8.28413,2.71586L 10,1L 10,5L 6,5L 7.56187,3.43813C 7.03492,2.57566 6.08469,2 5,2C 3.69378,2 2.58254,2.83481 2.17071,4L 1.12602,4C 1.57006,2.27477 3.13616,1 5,1 Z M 5,9C 3.64003,9 2.43857,8.3213 1.71587,7.28414L 1.98682e-008,9L 1.98682e-008,5L 4,5L 2.43813,6.56187C 2.96507,7.42434 3.91531,8 5,8C 6.30622,8 7.41746,7.16519 7.82929,6L 8.87398,6C 8.42994,7.72523 6.86384,9 5,9 Z " Fill="#FF1A1A1A" Height="10" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=EditGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,8L 5,3L 7,5L 2,10L 0,10L 0,8 Z M 6,2L 8,0L 10,2L 8,4L 6,2 Z " Fill="#FF1A1A1A" Height="10" Stretch="Fill" Width="10" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=UndoGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 4.76837e-007,9.53674e-007L 4.76837e-007,4L 4,4L 2.43813,2.43813C 2.89308,2.16018 3.42784,2 4,2C 5.65685,2 7,3.34315 7,5C 7,6.65686 5.65685,8 4,8L 4,9C 6.20914,9 8,7.20914 8,5C 8,2.79086 6.20914,1 4,1C 3.15083,1 2.36347,1.26461 1.71587,1.71587L 4.76837e-007,9.53674e-007 Z " Fill="#FF1A1A1A" Height="9" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=RedoGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 8,0L 8,4L 4,4L 5.56187,2.43813C 5.10692,2.16018 4.57216,2 4,2C 2.34315,2 1,3.34315 1,5C 1,6.65685 2.34315,8 4,8L 4,9C 1.79086,9 0,7.20914 0,5C 0,2.79086 1.79086,1 4,1C 4.84917,1 5.63653,1.26461 6.28413,1.71587L 8,0 Z " Fill="#FF1A1A1A" Height="9" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <!-- Navigation -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=PrevPageGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,4 4,0 4,8 0,4 Z M 4,4 8,0 8,8 4,4 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=NextPageGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,0 0,8 4,4 0,0 Z M 4,0 4,8 8,4 4,0 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="8" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=FirstGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 1,4 5,0 5,8 1,4 Z M 5,4 9,0 9,8 5,4 Z M 0,0 1,0 1,8 0,8 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=LastGlyph}">
+    <dxi:RenderBorder Name="Root" MinWidth="16">
+      <dxi:RenderPath Name="Path" Data="F1 M 0,0 0,8 4,4 0,0 Z M 4,0 4,8 8,4 4,0 Z M 8,0 9,0 9,8 8,8 Z " Fill="#FF1A1A1A" Height="8" Stretch="Fill" Width="9" cs:id="RenderPath_0000" />
+    </dxi:RenderBorder>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <!-- Other -->
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=NoneGlyph}">
+    <dxi:RenderPanel Foreground="{StaticResource {dxet:ButtonsThemeKey ResourceKey=Foreground}}" MinWidth="42" />
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=UserGlyph}">
+    <dxi:RenderPanel Name="Root" Foreground="{StaticResource {dxet:ButtonsThemeKey ResourceKey=Foreground}}" MinWidth="42">
+      <dxi:RenderContentControl Name="PART_DefaultContentPresenter" />
+    </dxi:RenderPanel>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderBinding Property="ContentTemplate" TargetName="PART_DefaultContentPresenter" TargetProperty="ContentTemplate" ValueSource="DataContext" />
+      <dxi:RenderBinding Property="Content" TargetName="PART_DefaultContentPresenter" TargetProperty="Content" ValueSource="DataContext" />
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+  <dxi:RenderTemplate x:Key="{dxet:InplaceBaseEditThemeKey ResourceKey=CustomGlyph}">
+    <dxi:RenderPanel Name="Root" Foreground="{StaticResource {dxet:ButtonsThemeKey ResourceKey=Foreground}}">
+      <dxi:RenderContentControl Name="PART_DefaultContentPresenter" />
+    </dxi:RenderPanel>
+    <dxi:RenderTemplate.Triggers>
+      <dxi:RenderBinding Property="ContentTemplate" TargetName="PART_DefaultContentPresenter" TargetProperty="ContentTemplate" ValueSource="DataContext" />
+      <dxi:RenderBinding Property="Content" TargetName="PART_DefaultContentPresenter" TargetProperty="Content" ValueSource="DataContext" />
+      <dxi:RenderTrigger DependencyProperty="{x:Static dx:ThemeManager.IsTouchEnabledProperty}" Value="True">
+        <dxi:RenderSetter Property="MinWidth" TargetName="Root" Value="42" />
+      </dxi:RenderTrigger>
+    </dxi:RenderTemplate.Triggers>
+  </dxi:RenderTemplate>
+</ResourceDictionary>

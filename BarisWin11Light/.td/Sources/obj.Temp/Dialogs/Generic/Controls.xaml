@@ -1,0 +1,443 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:cs="colorscheme_ignorable_uri" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars" xmlns:dxbt="http://schemas.devexpress.com/winfx/2008/xaml/bars/themekeys" xmlns:dxdlg="http://schemas.devexpress.com/winfx/2008/xaml/dialogs" xmlns:dxdlgn="http://schemas.devexpress.com/winfx/2008/xaml/dialogs/internal" xmlns:dxdlgt="http://schemas.devexpress.com/winfx/2008/xaml/dialogs/themekeys" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" xmlns:dxgh="clr-namespace:DevExpress.Xpf.Grid.Hierarchy;assembly=DevExpress.Xpf.Grid.v23.1.Core" xmlns:dxgt="http://schemas.devexpress.com/winfx/2008/xaml/grid/themekeys" xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+  <dxdlgn:DialogStringIdConverter x:Key="DialogStringIdConverter" />
+  <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+  <dxcore_unique_xmlns:ObjectToVisibilityConverter x:Key="ObjectToVisibilityConverter" />
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=DialogWindowStyle}" BasedOn="{StaticResource ResourceKey={dxt:ThemedWindowThemeKey ResourceKey=WindowStyle}}" TargetType="{x:Type dxdlg:DialogWindow}">
+    <Setter Property="ShowIcon" Value="True" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="ResizeBorderThickness" Value="3" />
+    <Style.Triggers>
+      <Trigger Property="WindowStyle" Value="ToolWindow">
+        <Setter Property="ShowIcon" Value="True" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=FileDialogWindowStyle}" BasedOn="{StaticResource ResourceKey={dxdlgt:DialogsThemeKey ResourceKey=DialogWindowStyle}}" TargetType="{x:Type dxdlg:FileDialogWindow}">
+    <Setter Property="Width" Value="900" />
+    <Setter Property="MinWidth" Value="600" />
+    <Setter Property="Height" Value="600" />
+    <Setter Property="MinHeight" Value="400" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=FolderBrowserWindowStyle}" BasedOn="{StaticResource ResourceKey={dxdlgt:DialogsThemeKey ResourceKey=DialogWindowStyle}}" TargetType="{x:Type dxdlg:FolderBrowserWindow}">
+    <Setter Property="Width" Value="400" />
+    <Setter Property="MinWidth" Value="320" />
+    <Setter Property="Height" Value="600" />
+    <Setter Property="MinHeight" Value="380" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=FoldersViewerViewStyle}" TargetType="{x:Type dxdlgn:DialogTreeListView}">
+    <Style.Resources>
+      <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Grid.Hierarchy.HierarchyPanel}" TargetType="{x:Type dxgh:HierarchyPanel}">
+        <Setter Property="Margin" Value="10, 0" />
+      </Style>
+    </Style.Resources>
+    <Setter Property="AllowEditing" Value="True" />
+    <Setter Property="AllowScrollingOnDrag" Value="True" />
+    <Setter Property="AllowTreeIndentScrolling" Value="True" />
+    <Setter Property="FetchSublevelChildrenOnExpand" Value="False" />
+    <Setter Property="NavigationStyle" Value="Row" />
+    <Setter Property="ShowColumnHeaders" Value="False" />
+    <Setter Property="ShowIndicator" Value="False" />
+    <Setter Property="ShowHorizontalLines" Value="False" />
+    <Setter Property="ShowNodeImages" Value="True" />
+    <Setter Property="ShowVerticalLines" Value="False" />
+    <Setter Property="ShowFocusedRectangle" Value="False" />
+    <Setter Property="TreeLineStyle" Value="None" />
+    <Setter Property="TreeDerivationMode" Value="ChildNodesSelector" />
+    <Setter Property="VerticalScrollbarVisibility" Value="Auto" />
+    <Setter Property="dx:ScrollBarExtensions.ScrollBarMode" Value="TouchOverlap" />
+  </Style>
+  
+  <Style x:Key="ViewBaseStyle" TargetType="{x:Type dxdlgn:DialogCardView}">
+    <Style.Resources>
+      
+      <Style x:Key="ImageStyle" TargetType="{x:Type dxe:ImageEdit}">
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="EditMode" Value="InplaceInactive" />
+        <Setter Property="ShowMenu" Value="False" />
+        <Setter Property="ShowBorder" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="dxmvvm:Interaction.BehaviorsTemplate">
+          <Setter.Value>
+            <DataTemplate>
+              <ItemsControl dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;95;30">
+                <dxdlgn:DialogCardViewQueryImageBehavior ImageSelector="{Binding RelativeSource={RelativeSource AncestorType={x:Type dxdlgn:DialogViewModeViewBase}}}" Item="{Binding Path=Row}" />
+              </ItemsControl>
+            </DataTemplate>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+      </Style>
+      
+      
+      <Style x:Key="PropertyValueStyle" TargetType="{x:Type dxg:CardCellContentPresenter}">
+        <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextUnfocusedBrush}}" />
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+            <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextRowSelectedBrush}}" />
+          </DataTrigger>
+          <DataTrigger Binding="{Binding IsSelected}" Value="True">
+            <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextFocusedBrush}}" />
+          </DataTrigger>
+          <Trigger Property="IsFocusedCell" Value="True">
+            <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextUnfocusedBrush}}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="EditablePropertyValueStyle" BasedOn="{StaticResource PropertyValueStyle}" TargetType="{x:Type dxg:CardCellContentPresenter}">
+        <Setter Property="NavigationIndex" Value="0" />
+        <Setter Property="FieldName" Value="Name" />
+      </Style>
+      <Style x:Key="PropertyNameStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="5, 4" />
+        <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextUnfocusedBrush}}" />
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+            <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextRowSelectedBrush}}" />
+          </DataTrigger>
+          <DataTrigger Binding="{Binding IsSelected}" Value="True">
+            <Setter Property="Foreground" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=TextFocusedBrush}}" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      
+      
+      <Style x:Key="CardBorderStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=BorderNoneBrush}}" />
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=BorderSelectedBrush}}" />
+          </Trigger>
+          <DataTrigger Binding="{Binding IsSelected}" Value="True">
+            <Setter Property="Background" Value="{dxi:ThemeResource {dxgt:GridRowThemeKey ResourceKey=BorderFocusedBrush}}" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <ControlTemplate x:Key="CardContainerTemplate" TargetType="{x:Type ContentControl}">
+        <Grid ClipToBounds="False" Height="Auto" HorizontalAlignment="Stretch" VerticalAlignment="Top" Width="Auto" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;151;18">
+          <dx:DXBorder x:Name="borderCard" Height="Auto" Style="{StaticResource CardBorderStyle}" Width="Auto" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;156;22">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;160;26" />
+          </dx:DXBorder>
+        </Grid>
+      </ControlTemplate>
+      
+      
+      <ControlTemplate x:Key="{dxgt:GridCardThemeKey ResourceKey=HeaderPanelTemplate, IsThemeIndependent=True }" TargetType="{x:Type dxg:GridCardHeaderControl}">
+        <ContentPresenter Visibility="Collapsed" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;167;18" />
+      </ControlTemplate>
+      
+      
+      <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=http://schemas.devexpress.com/winfx/2008/xaml/grid.GridCard}" TargetType="{x:Type dxg:GridCard}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate>
+              <ContentControl x:Name="card" Focusable="False" FocusVisualStyle="{x:Null}" Style="{Binding Path=(dxg:GridControl.ActiveView).CardStyle, RelativeSource={RelativeSource TemplatedParent}}" Template="{StaticResource CardContainerTemplate}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;175;30">
+                <ContentControl ClipToBounds="False" Focusable="False" FocusVisualStyle="{x:Null}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;180;34">
+                  <dxg:GridCardContentPresenter x:Name="presenter" ClipToBounds="False" Margin="3, 0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;183;38" />
+                </ContentControl>
+              </ContentControl>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      
+    </Style.Resources>
+    <Setter Property="IsColumnChooserVisible" Value="False" />
+    <Setter Property="NavigationStyle" Value="Row" />
+    <Setter Property="SeparatorThickness" Value="0" />
+    <Setter Property="ShowCardExpandButton" Value="False" />
+    <Setter Property="ShowColumnHeaders" Value="False" />
+    <Setter Property="ShowFilterPanelMode" Value="Never" />
+    <Setter Property="ShowGroupedColumns" Value="False" />
+    <Setter Property="ShowGroupPanel" Value="False" />
+    <Setter Property="ShowSearchPanelMode" Value="Never" />
+    <Setter Property="ShowFocusedRectangle" Value="False" />
+    <Setter Property="ShowSelectionRectangle" Value="True" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=IconViewStyle}" BasedOn="{StaticResource ViewBaseStyle}" TargetType="{x:Type dxdlgn:DialogCardView}">
+    <Style.Resources>
+      <ResourceDictionary>
+        
+        <DataTemplate x:Key="IconViewCardTemplate">
+          <ContentControl Background="Transparent" cs:id="ContentControl_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;214;22">
+            <Grid ClipToBounds="False" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;215;26">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <dxe:ImageEdit x:Name="lblImage" Grid.Column="1" Margin="6,1" Style="{StaticResource ImageStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;220;30" />
+              <dxg:CardCellContentPresenter x:Name="lblFileName" Grid.Row="1" MaxHeight="60" MaxWidth="60" Style="{StaticResource EditablePropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;224;30" />
+            </Grid>
+          </ContentControl>
+        </DataTemplate>
+        
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="CardMargin" Value="1" />
+    <Setter Property="CardLayout" Value="Rows" />
+    <Setter Property="CardTemplate" Value="{StaticResource IconViewCardTemplate}" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=SmallIconViewStyle}" BasedOn="{StaticResource ViewBaseStyle}" TargetType="{x:Type dxdlgn:DialogCardView}">
+    <Style.Resources>
+      <ResourceDictionary>
+        
+        <DataTemplate x:Key="SmallIconViewCardTemplate">
+          <ContentControl Background="Transparent" cs:id="ContentControl_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;247;22">
+            <Grid ClipToBounds="False" Margin="0, 3" UseLayoutRounding="True" Width="340" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;248;26">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <dxe:ImageEdit Style="{StaticResource ImageStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;256;30" />
+              <dxg:CardCellContentPresenter x:Name="lblFileName" Grid.Column="1" Style="{StaticResource EditablePropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;257;30" />
+            </Grid>
+          </ContentControl>
+        </DataTemplate>
+        
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="CardMargin" Value="1" />
+    <Setter Property="CardLayout" Value="Rows" />
+    <Setter Property="CardTemplate" Value="{StaticResource SmallIconViewCardTemplate}" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=ListViewStyle}" BasedOn="{StaticResource ViewBaseStyle}" TargetType="{x:Type dxdlgn:DialogCardView}">
+    <Style.Resources>
+      <ResourceDictionary>
+        
+        <DataTemplate x:Key="ListViewCardTemplate">
+          <ContentControl Background="Transparent" cs:id="ContentControl_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;278;22">
+            <Grid ClipToBounds="False" UseLayoutRounding="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;279;26">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <dxe:ImageEdit Style="{StaticResource ImageStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;284;30" />
+              <dxg:CardCellContentPresenter x:Name="lblFileName" Grid.Column="1" Style="{StaticResource EditablePropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;285;30" />
+            </Grid>
+          </ContentControl>
+        </DataTemplate>
+        
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="CardMargin" Value="10, 1, 5, 1" />
+    <Setter Property="CardLayout" Value="Columns" />
+    <Setter Property="CardTemplate" Value="{StaticResource ListViewCardTemplate}" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=TilesViewStyle}" BasedOn="{StaticResource ViewBaseStyle}" TargetType="{x:Type dxdlgn:DialogCardView}">
+    <Style.Resources>
+      <ResourceDictionary>
+        
+        <DataTemplate x:Key="TilesViewCardTemplate">
+          <ContentControl Background="Transparent" cs:id="ContentControl_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;306;22">
+            <Grid ClipToBounds="False" UseLayoutRounding="True" Width="240" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;307;26">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <dxe:ImageEdit Grid.RowSpan="3" Style="{StaticResource ImageStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;320;30" />
+              <dxg:CardCellContentPresenter x:Name="lblFileName" Grid.Column="2" Grid.Row="0" Margin="-4, -2" Style="{StaticResource EditablePropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;321;30" />
+              <dxg:CardCellContentPresenter x:Name="lblTypeName" FieldName="TypeName" Grid.Column="2" Grid.Row="1" Margin="-4, -2" Style="{StaticResource PropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;326;30" />
+              <dxg:CardCellContentPresenter x:Name="lblDate" FieldName="DateModified" Grid.Column="2" Grid.Row="2" Margin="-4, -2" Style="{StaticResource PropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;332;30" />
+            </Grid>
+          </ContentControl>
+        </DataTemplate>
+        
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="CardMargin" Value="3" />
+    <Setter Property="CardLayout" Value="Rows" />
+    <Setter Property="CardTemplate" Value="{StaticResource TilesViewCardTemplate}" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=ContentViewStyle}" BasedOn="{StaticResource ViewBaseStyle}" TargetType="{x:Type dxdlgn:DialogCardView}">
+    <Style.Resources>
+      <ResourceDictionary>
+        
+        <DataTemplate x:Key="ContentViewCardTemplate">
+          <ContentControl Background="Transparent" cs:id="ContentControl_0000" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;356;22">
+            <Grid ClipToBounds="False" UseLayoutRounding="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;357;26">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="210" />
+              </Grid.ColumnDefinitions>
+              <dxe:ImageEdit Margin="0, 0, 5, 0" Style="{StaticResource ImageStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;364;30" />
+              <Grid Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;365;30">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <dxg:CardCellContentPresenter x:Name="lblFileName" Grid.ColumnSpan="3" Grid.Row="0" MaxWidth="600" Style="{StaticResource EditablePropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;375;34" />
+                <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource PropertyNameStyle}" Text="Type:" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;380;34" />
+                <dxg:CardCellContentPresenter x:Name="lblTypeName" FieldName="TypeName" Grid.Column="1" Grid.Row="1" Style="{StaticResource PropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;384;34" />
+              </Grid>
+              <Grid Grid.Column="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;390;30">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Column="0" Grid.Row="0" Style="{StaticResource PropertyNameStyle}" Text="Date modified:" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;399;34" />
+                <dxg:CardCellContentPresenter x:Name="lblDateModified" FieldName="DateModified" Grid.Column="1" Grid.Row="0" Style="{StaticResource PropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;403;34" />
+                <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource PropertyNameStyle}" Text="Size:" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;408;34" />
+                <dxg:CardCellContentPresenter x:Name="lblSize" FieldName="Size" Grid.Column="1" Grid.Row="1" Style="{StaticResource PropertyValueStyle}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;412;34" />
+              </Grid>
+            </Grid>
+          </ContentControl>
+        </DataTemplate>
+        
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="MaxCardCountInRow" Value="1" />
+    <Setter Property="SeparatorThickness" Value="1" />
+    <Setter Property="CardMargin" Value="0" />
+    <Setter Property="CardLayout" Value="Rows" />
+    <Setter Property="CardAlignment" Value="Stretch" />
+    <Setter Property="CardTemplate" Value="{StaticResource ContentViewCardTemplate}" />
+  </Style>
+  <Style x:Key="{dxdlgt:DialogsThemeKey ResourceKey=DetailsViewStyle}" TargetType="{x:Type dxdlgn:DialogTreeListView}">
+    <Setter Property="AllowTreeIndentScrolling" Value="True" />
+    <Setter Property="AllowEditing" Value="True" />
+    <Setter Property="AllowMoveColumnToDropArea" Value="False" />
+    <Setter Property="AllowColumnFiltering" Value="False" />
+    <Setter Property="NavigationStyle" Value="Row" />
+    <Setter Property="ShowHorizontalLines" Value="False" />
+    <Setter Property="ShowIndicator" Value="False" />
+    <Setter Property="ShowSearchPanelMode" Value="Never" />
+    <Setter Property="ShowNodeImages" Value="True" />
+    <Setter Property="ShowVerticalLines" Value="False" />
+    <Setter Property="ShowFocusedRectangle" Value="False" />
+    <Setter Property="ShowSelectionRectangle" Value="True" />
+    <Setter Property="ShowRootIndent" Value="False" />
+    <Setter Property="TreeLineStyle" Value="None" />
+    <Setter Property="dx:ScrollBarExtensions.ScrollBarMode" Value="TouchOverlap" />
+  </Style>
+  
+  <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Dialogs.Native.ViewModeChooserPopup}" TargetType="{x:Type dxdlgn:ViewModeChooserPopup}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type dxdlgn:ViewModeChooserPopup}">
+          <Grid x:Name="PART_PopupRootGrid" Margin="9,6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;456;22">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="34" />
+              <ColumnDefinition Width="9" />
+              <ColumnDefinition MinWidth="134" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="PART_Slider" AutoToolTipPlacement="None" Grid.Column="0" Height="{Binding Path=ActualHeight, ElementName=PART_BarsControl, Converter={dxdlgn:DialogViewModeChooserSliderHeightConverter}}" IsSnapToTickEnabled="True" Maximum="{TemplateBinding SliderMaximum}" Orientation="Vertical" TickPlacement="None" Ticks="{TemplateBinding SliderTicks}" Value="{TemplateBinding SliderValue}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;462;26" />
+            <dxb:MenuBarControl x:Name="PART_BarsControl" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;472;26">
+              <dxb:MenuBarControl.Resources>
+                <ControlTemplate x:Key="{dxbt:SubMenuBarControlThemeKey ResourceKey=ContentSideBorderTemplate, IsThemeIndependent=True}" TargetType="{x:Type ContentControl}" />
+                <ControlTemplate x:Key="{dxbt:GlyphSideControlThemeKey ResourceKey=Template, IsThemeIndependent=True}" TargetType="{x:Type dxb:GlyphSideControl}" />
+              </dxb:MenuBarControl.Resources>
+              <dxb:PopupMenu x:Name="PART_BarsMenu" dxb:BarManagerHelper.ShowPopupWithDelay="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;477;30">
+                <dxdlgn:ViewModeBarButton x:Name="PART_ExtraLargeIconButton" ViewMode="ExtraLargeIcon" />
+                <dxb:BarStaticItem Content="" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_LargeIconButton" ViewMode="LargeIcon" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_MediumIconButton" ViewMode="MediumIcon" />
+                <dxb:BarStaticItem Content="" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_SmallIconButton" ViewMode="SmallIcon" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_ListButton" ViewMode="List" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_DetailsButton" ViewMode="Details" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_TilesButton" ViewMode="Tiles" />
+                <dxdlgn:ViewModeBarButton x:Name="PART_ContentButton" ViewMode="Content" />
+              </dxb:PopupMenu>
+            </dxb:MenuBarControl>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Dialogs.Native.FileDialogBottomPane}" TargetType="{x:Type dxdlgn:FileDialogBottomPane}">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type dxdlgn:FileDialogBottomPane}">
+          <Grid x:Name="PART_RootGrid" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;501;22">
+            <Grid.Resources>
+              <Style x:Key="{x:Type Button}" TargetType="Button">
+                <Setter Property="Padding" Value="10, 2" />
+                <Setter Property="MinWidth" Value="95" />
+                <Setter Property="MaxWidth" Value="145" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+              </Style>
+              <Style x:Key="{x:Type TextBlock}" TargetType="TextBlock">
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+              </Style>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="PART_TextEditorCaption" Margin="0, 0, 10, 0" Text="{TemplateBinding Caption}" VerticalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;524;26" />
+            <dxe:TextEdit x:Name="PART_TextEditor" Grid.Column="1" Grid.ColumnSpan="{DXBinding '@e(PART_TypesEditor).IsVisible ? 1 : 3'}" Text="{Binding Path=Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;528;26">
+              <dxmvvm:Interaction.Behaviors>
+                <dxmvvm:FocusBehavior />
+              </dxmvvm:Interaction.Behaviors>
+            </dxe:TextEdit>
+            <dxe:ComboBoxEdit x:Name="PART_TypesEditor" DisplayMember="{TemplateBinding FilterDisplayMember}" Grid.Column="2" Grid.ColumnSpan="2" IsTextEditable="False" ItemsSource="{TemplateBinding FiltersSource}" Margin="10, 0, 0, 0" MaxWidth="300" MinWidth="200" SelectedIndex="{Binding Path=SelectedFilterIndex, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" TextTrimming="CharacterEllipsis" Visibility="{TemplateBinding FiltersSource, Converter={StaticResource ObjectToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;536;26" />
+            <Button x:Name="PART_AcceptButton" Grid.Column="2" Grid.Row="1" IsDefault="True" Margin="10, 10, 5, 0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;548;26">
+              <TextBlock Text="{TemplateBinding AcceptButtonName}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;553;30" />
+            </Button>
+            <Button x:Name="PART_CancelButton" Grid.Column="3" Grid.Row="1" IsCancel="True" Margin="5, 10, 0, 0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;555;26">
+              <TextBlock Text="{TemplateBinding CancelButtonName}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;560;30" />
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Dialogs.Native.FolderBrowserBottomPane}" TargetType="{x:Type dxdlgn:FolderBrowserBottomPane}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type dxdlgn:FolderBrowserBottomPane}">
+          <Grid x:Name="PART_ButonsPanel" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;572;22">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.Resources>
+              <Style x:Key="{x:Type Button}" TargetType="Button">
+                <Setter Property="Padding" Value="10, 2" />
+                <Setter Property="MinWidth" Value="70" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+              </Style>
+              <Style x:Key="{x:Type TextBlock}" TargetType="TextBlock">
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+              </Style>
+            </Grid.Resources>
+            <Button x:Name="PART_NewFolderButton" Content="{Binding ConverterParameter=MakeNewFolderButtonText, Converter={StaticResource DialogStringIdConverter}}" IsEnabled="{TemplateBinding IsNewFolderButtonEnabled}" Visibility="{TemplateBinding ShowNewFolderButton, Converter={StaticResource BooleanToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;590;26" />
+            <Button x:Name="PART_AcceptButton" Grid.Column="2" IsDefault="True" MaxWidth="80" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;594;26">
+              <TextBlock Text="{TemplateBinding AcceptButtonName}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;598;30" />
+            </Button>
+            <Button x:Name="PART_CancelButton" Grid.Column="4" IsCancel="True" MaxWidth="90" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;600;26">
+              <TextBlock Text="{TemplateBinding CancelButtonName}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="Dialogs\Generic\Controls.xaml;604;30" />
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>
