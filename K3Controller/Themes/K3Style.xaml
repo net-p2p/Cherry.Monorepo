@@ -1,0 +1,142 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+                    xmlns:dxlc="http://schemas.devexpress.com/winfx/2008/xaml/layoutcontrol"
+                    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+                    xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
+                    xmlns:dxa="http://schemas.devexpress.com/winfx/2008/xaml/accordion"
+                    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/DiyDevExpress.Xpf.BarisControl;component/K3Controller/Themes/Generic.xaml"/>
+        <ResourceDictionary Source="/DiyDevExpress.Xpf.BarisControl;component/K3Controller/Themes/TableStyle.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="UserControlBackground" Color="White"/>
+    <BitmapImage x:Key="KdUiBlue" UriSource="pack://application:,,,/DiyDevExpress.Xpf.BarisControl;component/K3Controller/Resources/kd_big_icon_extend.png"/>
+    <BitmapImage x:Key="KdIcon" UriSource="pack://application:,,,/DiyDevExpress.Xpf.BarisControl;component/K3Controller/Resources/kd_icon.png"/>
+    <dxb:BarItemTriggerCollection x:Key="BarItemTriggers" TargetType="{x:Type dxb:BarItem}">
+        <dxb:ItemTrigger Property="IsMouseOver" Value="True">
+            <dxb:ItemSetter Property="Foreground" Value="#FF276FF5"/>
+            <dxb:ItemSetter Property="Background" Value="Transparent"/>
+        </dxb:ItemTrigger>
+    </dxb:BarItemTriggerCollection>
+    <dxb:BarItemTriggerCollection x:Key="subItemButtonTriggers" TargetType="{x:Type dxb:BarButtonItem}">
+        <dxb:ItemTrigger Property="IsMouseOver" Value="True">
+            <dxb:ItemSetter Property="Foreground" Value="#FF276FF5"/>
+        </dxb:ItemTrigger>
+    </dxb:BarItemTriggerCollection>
+
+    <Style TargetType="dxlc:LayoutGroup">
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+    <Style TargetType="dx:DXTabItem">
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True"/>
+                    <Condition Property="IsSelected" Value="False"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="Foreground" Value="#FF276FF5"/>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="dxb:BarSubItem">
+        <Setter Property="Triggers" Value="{StaticResource BarItemTriggers}"/>
+        <Style.Resources>
+            <Style TargetType="dxb:BarButtonItem">
+                <Setter Property="Glyph" Value="pack://application:,,,/DevExpress.Images.v23.1;component/DevAV/Print/TaskList_16x16.png"/>
+                <Setter Property="Triggers" Value="{StaticResource subItemButtonTriggers}"/>
+            </Style>
+        </Style.Resources>
+    </Style>
+    <Style TargetType="dxb:BarButtonItem">
+        <Setter Property="Triggers" Value="{StaticResource BarItemTriggers}"/>
+        <Setter Property="Margin" Value="6,0,6,0"/>
+    </Style>
+    <Style TargetType="dxb:BarSplitButtonItem">
+        <Setter Property="Triggers" Value="{StaticResource BarItemTriggers}"/>
+        <Setter Property="Margin" Value="6,0,6,0"/>
+        <Style.Resources>
+            <Style TargetType="dx:SimpleButton">
+                <Setter Property="Margin" Value="2"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="Black"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="#FF276FF5"/>
+                        <Setter Property="Background" Value="#FFE0E8FF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Style.Resources>
+    </Style>
+    <Style TargetType="dxlc:LayoutItem">
+        <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+        <Setter Property="Padding" Value="6,0,6,0"/>
+    </Style>
+    <Style TargetType="dxlc:LayoutItemLabel">
+        <Setter Property="Foreground" Value="#424242"/>
+    </Style>
+    <Style x:Key="HyperlinkButtonStyle" TargetType="dx:SimpleButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="#276FF5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Width" Value="35"/>
+        <Setter Property="TextBlock.TextDecorations" Value="None"/>
+        <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="TextBlock.TextDecorations" Value="Underline"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="dx:DXTabControl" x:Key="HiddenContentDXTabControl">
+        <Style.Resources>
+            <Style TargetType="{x:Type ContentPresenter}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </Style>
+        </Style.Resources>
+    </Style>
+    <Style x:Key="GroupHeaderStyle" TargetType="dxa:AccordionItem">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Background" Value="#e7e7f2"/>
+        <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+        <Setter Property="Padding" Value="16,8,0,8"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+        <Setter Property="ExpandButtonPosition" Value="None"/>
+    </Style>
+    <Style x:Key="SubItemStyle" TargetType="dxa:AccordionItem" BasedOn="{StaticResource {x:Type dxa:AccordionItem}}">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="#276FF5"/>
+        <Setter Property="Padding" Value="28,6,0,6"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ExpandButtonPosition" Value="None"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#276FF5"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="dxa:AccordionControl">
+        <Setter Property="Background" Value="White"/>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Width" Value="8"/>
+                <Setter Property="MinWidth" Value="8"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

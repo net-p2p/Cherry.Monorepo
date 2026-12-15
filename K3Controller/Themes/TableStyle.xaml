@@ -1,0 +1,69 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+                    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors">
+    <Style TargetType="dxg:TableView">
+        <Setter Property="ShowSearchPanelMode" Value="Never"/>
+        <Setter Property="ShowGroupPanel" Value="False"/>
+        <Setter Property="AllowPerPixelScrolling" Value="True"/>
+        <Setter Property="ShowFixedTotalSummary" Value="False"/>
+        <Setter Property="AlternateRowBackground" Value="#f1f9fb"/>
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="ShowIndicator" Value="False"/>
+        <Setter Property="RowStyle">
+            <Setter.Value>
+                <Style TargetType="dxg:RowControl">
+                    <Setter Property="Background" Value="#FFE0E8FF"/>
+                    <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                            <Setter Property="Background" Value="#FFBBDEFB"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="dxg:GridColumn">
+        <Setter Property="HorizontalHeaderContentAlignment" Value="Center"/>
+        <Setter Property="HeaderStyle">
+            <Setter.Value>
+                <Style TargetType="dxg:BaseGridHeader">
+                    <Setter Property="Background" Value="#FF276FF5"/>
+                    <Setter Property="Foreground" Value="white"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="CellStyle">
+            <Setter.Value>
+                <Style TargetType="dxg:LightweightCellEditor">
+                    <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Style.Resources>
+            <Style TargetType="dxe:TextEditSettings">
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            </Style>
+        </Style.Resources>
+    </Style>
+    <Style TargetType="dxg:ColumnHeaderPanel">
+        <Setter Property="Background" Value="#FF276FF5"/>
+    </Style>
+    <Style TargetType="dxg:GridControlBand">
+        <Setter Property="HorizontalHeaderContentAlignment" Value="Center"/>
+        <Setter Property="HeaderStyle">
+            <Setter.Value>
+                <Style TargetType="dxg:BaseGridHeader">
+                    <Setter Property="Background" Value="#FFBBDEFB"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

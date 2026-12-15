@@ -1,0 +1,9 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/DiyDevExpress.Xpf.BarisControl;component/K3Controller/K3Control/SearchEditControl/SearchEditControl.xaml"/>
+        <ResourceDictionary Source="/DiyDevExpress.Xpf.BarisControl;component/K3Controller/K3Control/K3ToolbarControl/K3ToolbarControl.xaml"/>
+        <ResourceDictionary Source="/DiyDevExpress.Xpf.BarisControl;component/K3Controller/K3Control/SchemeTabControl/SchemeTabControl.xaml"/>
+        <ResourceDictionary Source="/DiyDevExpress.Xpf.BarisControl;component/K3Controller/K3Control/K3TabsControl/K3TabsControl.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,12 @@
+﻿<local:K3UserControl x:Class="DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.View.K3ListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:scanrouterecord="clr-namespace:DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.View" 
+             xmlns:local="clr-namespace:DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.View"
+             xmlns:List="clr-namespace:DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.K3ListContrrol"
+             Background="{DynamicResource UserControlBackground}">
+    <Grid>
+        <List:K3ListControl DataContext="{Binding Data}" />
+    </Grid>
+</local:K3UserControl>

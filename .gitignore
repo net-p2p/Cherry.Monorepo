@@ -1,0 +1,29 @@
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+PublishProfiles/
+
+# Other files and folders
+.settings/
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+
+# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
+# should NOT be excluded as they contain compiler settings and other important
+# information for Eclipse / Flash Builder.
+# *.exe
+.vs/
+
+HKR.MIS.Winforms/升级包/hkrmisupdate.zip
+HKR.MIS.MainMenu/安装包/溢辉云系统安装包(直接运行).rar
+/HKR.MIS.Win/.cr/personal/FavoritesList
+*.csproj.user
+HKR.MIS.Win/HKR.MIS.Baris/HKR - Backup.MIS.Baris.csproj
+HKR.MIS.Win/Theme/BarisWin11Light/.td/Sources/
+*.bin
