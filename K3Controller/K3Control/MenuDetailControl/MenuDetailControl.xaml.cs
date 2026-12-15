@@ -1,31 +1,13 @@
 ﻿using DevExpress.Utils;
-using DevExpress.Xpf.Accordion;
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.LayoutControl;
-using DevExpress.Xpf.NavBar;
-using DevExpress.XtraBars.Navigation;
-using DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.HomeControl.CardControl;
-using DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.View;
+using DiyDevExpress.Xpf.BarisControl.K3Controller.Helper;
 using DiyDevExpress.Xpf.BarisControl.K3Controller.Model;
-using DiyDevExpress.Xpf.BarisControl.Models.Xmaker.Account.PermissionModel;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using static DevExpress.Utils.Drawing.Helpers.NativeMethods;
-using AccordionControl = DevExpress.Xpf.Accordion.AccordionControl;
 using Application = System.Windows.Application;
 using Binding = System.Windows.Data.Binding;
 using Button = System.Windows.Controls.Button;
@@ -63,7 +45,7 @@ namespace DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.MenuDetailContro
             if (empty.Permission is null) { return new ScrollViewer(); }
             foreach (var item in empty.Permission)
             {
-                if (item.PerType is Entitys.PerType.Folder)
+                if (item.PerType is PerType.Folder)
                 {
                     var stackPanel = new StackPanel();
                     var headerGrid = new Grid { Margin = new Thickness(0, 0, 0, 16) };
@@ -98,7 +80,7 @@ namespace DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.MenuDetailContro
                     stackPanel.Children.Add(wrapPanel);
                     accordions.Add(stackPanel);
                 }
-                if (item.PerType is Entitys.PerType.Form or Entitys.PerType.Link)
+                if (item.PerType is PerType.Form or PerType.Link)
                 {
                     if (stackPanelDictionary.TryGetValue(item.ParentId, out var existingStackPanel))
                     {

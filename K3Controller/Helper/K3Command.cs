@@ -1,16 +1,12 @@
 ﻿using DevExpress.Utils;
-using DevExpress.Xpf.Charts;
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Grid;
 using DevExpress.XtraPrinting;
-using DiyDevExpress.Xpf.BarisControl.Helper;
 using System.Data;
 using System.Diagnostics;
 using System.IO;
-using System.Net.Http;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Shapes;
 
 namespace DiyDevExpress.Xpf.BarisControl.K3Controller.Helper
 {

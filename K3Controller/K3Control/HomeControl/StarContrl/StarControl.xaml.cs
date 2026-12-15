@@ -1,7 +1,6 @@
-﻿using DevExpress.Mvvm;
-using DevExpress.Xpf.Core;
+﻿using DevExpress.Xpf.Core;
 using DevExpress.Xpf.LayoutControl;
-using DiyDevExpress.Xpf.BarisControl.Models.Xmaker.Account.PermissionModel;
+using DiyDevExpress.Xpf.BarisControl.K3Controller.Helper;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;

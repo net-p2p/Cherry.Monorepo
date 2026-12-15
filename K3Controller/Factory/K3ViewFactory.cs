@@ -1,4 +1,5 @@
 ﻿using DiyDevExpress.Xpf.BarisControl.K3Controller.Factory.Interface;
+using DiyDevExpress.Xpf.BarisControl.K3Controller.Helper;
 using DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.View;
 using DiyDevExpress.Xpf.BarisControl.K3Controller.Model;
 using System.Windows.Threading;
@@ -16,7 +17,7 @@ namespace DiyDevExpress.Xpf.BarisControl.K3Controller.Factory
     {
         public K3ViewEnum ViewEnum { get; private set; }
         public K3UserControl K3View { get; private set; }
-        public Func<string, Core.Helper.ILoadingWait> Wait { get; set; }
+        public Func<string,ILoadingWait> Wait { get; set; }
         public Func<object, Task<bool>> AddXtraFormPage { get; set; }
         public Dictionary<string, object> Parameters { get; set; }
         public System.Windows.Window Owner => System.Windows.Window.GetWindow(K3View);

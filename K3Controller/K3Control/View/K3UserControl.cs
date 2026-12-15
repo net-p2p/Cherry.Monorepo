@@ -1,4 +1,5 @@
 ﻿using DevExpress.Xpf.Editors;
+using DiyDevExpress.Xpf.BarisControl.K3Controller.Helper;
 using DiyDevExpress.Xpf.BarisControl.K3Controller.Model;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,7 +12,7 @@ namespace DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.View
 {
     public class K3UserControl : UserControl
     {
-        public Func<string, Core.Helper.ILoadingWait> Wait { get; set; }
+        public Func<string, ILoadingWait> Wait { get; set; }
         public Func<object, Task<bool>> AddXtraFormPage { get; set; }
         public Dictionary<string, object> Parameters { get; set; }
         public K3UserControl()

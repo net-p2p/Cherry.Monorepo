@@ -1,10 +1,5 @@
 ﻿using DevExpress.Xpf.Editors;
 using DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.SearchEditControl;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace DiyDevExpress.Xpf.BarisControl.K3Controller.K3Control.FilterComboBoxEdit

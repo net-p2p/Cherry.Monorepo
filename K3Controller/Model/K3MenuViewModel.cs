@@ -1,10 +1,4 @@
-﻿using DiyDevExpress.Xpf.BarisControl.K3Controller.Factory;
-using DiyDevExpress.Xpf.BarisControl.Models.Xmaker.Account.PermissionModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DiyDevExpress.Xpf.BarisControl.K3Controller.Helper;
 using System.Windows.Input;
 
 namespace DiyDevExpress.Xpf.BarisControl.K3Controller.Model
