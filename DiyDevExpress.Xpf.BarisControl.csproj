@@ -9,6 +9,12 @@
 		<Nullable>disable</Nullable>
 		<NoWarn>$(NoWarn);NU1701</NoWarn>
 		<Platforms>AnyCPU;x64;x86</Platforms>
+		<PackageId>DiyDevExpress.Xpf.BarisControl</PackageId>
+		<Version>23.1.3</Version>
+		<Authors>Cherry.Net</Authors>
+		<Description>Baris WPF/WinForms 控件库（K3Controller）</Description>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<RepositoryUrl>https://github.com/net-p2p/Cherry.Monorepo</RepositoryUrl>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -20,10 +26,10 @@
 
 	<ItemGroup>
 		<!--<PackageReference Include="Autofac" Version="7.0.1" />-->
-		<PackageReference Include="DevExpress.Mvvm.CodeGenerators" Version="22.1.1" />
-		<PackageReference Include="DevExpress.Win.Design" Version="23.1.3" />
+		<PackageReference Include="DevExpress.Mvvm.CodeGenerators" Version="22.1.1" PrivateAssets="all" />
+		<PackageReference Include="DevExpress.Win.Design" Version="23.1.3" PrivateAssets="all" />
 		<PackageReference Include="DevExpress.Wpf" Version="23.1.3" />
-		<PackageReference Include="DiyDevExpress.Xpf.Themes.BarisWin11Light" Version="23.1.0" />
+		<PackageReference Include="DiyDevExpress.Xpf.Themes.BarisWin11Light" Version="23.1.0" PrivateAssets="all" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<!--<PackageReference Include="DevExpress.Document.Processor" Version="23.1.3" />-->
 		<!--<PackageReference Include="FrameworkExtensions.PresentationCore" Version="1.0.0.23" />-->
@@ -87,4 +93,11 @@
 	<ItemGroup>
 	  <Folder Include="K3Controller\新文件夹\" />
 	</ItemGroup>
+	<Target Name="EmbedThemeAssembly" AfterTargets="ResolveReferences">
+		<ItemGroup>
+			<EmbeddedResource Include="@(ReferencePath)" Condition="'%(ReferencePath.Filename)' == 'DevExpress.Xpf.Themes.BarisWin11Light.v23.1'">
+				<LogicalName>DiyDevExpress.Xpf.BarisControl.Embedded.DevExpress.Xpf.Themes.BarisWin11Light.v23.1.dll</LogicalName>
+			</EmbeddedResource>
+		</ItemGroup>
+	</Target>
 </Project>
