@@ -1,2 +1,2 @@
-# CherryMonorepo
+# Cherry.Monorepo
 nixue or baris
